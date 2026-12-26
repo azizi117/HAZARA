@@ -90,7 +90,7 @@ async function editProfile(){
  const cleanHandle=handle.trim().replace(/^@/,'');
  if(!cleanName||!cleanHandle){toast('نام و نام کاربری نمی‌توانند خالی باشند');return}
  try{
-  const {data,error}=await sb.from('profiles').update({name:cleanName,handle:cleanHandle,bio:bio.trim(),updated_at:new Date().toISOString()}).eq('id',session.user.id).select('id,name,handle,bio,avatar_url').maybeSingle();
+  const {data,error}=await sb.from('profiles').update({name:cleanName,handle:cleanHandle,bio:bio.trim()}).eq('id',session.user.id).select('id,name,handle,bio,avatar_url').maybeSingle();
   if(error){toast(error.code==='23505'?'این نام کاربری قبلاً استفاده شده است':error.message);return}
   if(!data){toast('پروفایل در سرور تغییر نکرد؛ دسترسی ویرایش (RLS) یا شناسه حساب را باید بررسی کنیم.');return}
   me={...me,...data};
