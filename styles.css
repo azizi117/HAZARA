@@ -12,3 +12,21 @@
 .navitem.active{background:linear-gradient(145deg,#fff0b8,#e2b65f 55%,#bd8132);color:#1b1205;border-color:#ffe3a0;box-shadow:0 0 0 2px #e7bb6944,inset 0 1px 0 #fff,0 4px 14px #0008;transform:translateY(-3px)}
 .navitem:active{transform:scale(.96)}
 @media(max-width:390px){.navinner{gap:5px}.navitem{min-height:54px;font-size:10px;padding:6px 2px}.navitem span:first-child{font-size:21px}}
+
+
+/* Individual sculpted gold navigation medallions */
+.bottomnav{background:linear-gradient(180deg,#100d08f5,#08090dfc)!important;border-top:1px solid #9b712e!important;padding:9px 5px calc(9px + env(safe-area-inset-bottom))!important}
+.navinner{display:flex!important;justify-content:space-around!important;align-items:center!important;gap:5px!important}
+.navitem{flex:1 1 0!important;min-width:0!important;min-height:60px!important;padding:5px 1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#f0d18e!important;font-size:10px!important;font-weight:800!important;box-shadow:none!important}
+.navitem span:first-child{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;font-size:21px!important;line-height:1!important;color:#392407!important;background:radial-gradient(circle at 32% 22%,#fff4c6 0%,#f6d98c 22%,#d6a447 57%,#8b5b1d 100%)!important;border:2px solid #ffe7a5!important;border-radius:50%!important;box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 5px #70420c99,0 3px 7px #000b!important;text-shadow:0 1px #fff7!important}
+.navitem:nth-child(2) span:first-child{border-radius:9px!important}
+.navitem:nth-child(3) span:first-child{border-radius:10px 50% 50% 50%!important}
+.navitem:nth-child(4) span:first-child{border-radius:9px!important;transform:rotate(45deg)!important;font-size:19px!important}
+.navitem:nth-child(5) span:first-child{border-radius:7px 7px 13px 13px!important}
+.navitem:nth-child(6) span:first-child{clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%)!important;border-radius:0!important}
+.navitem:nth-child(7) span:first-child{border-radius:50% 50% 42% 42%!important}
+.navitem span:last-child{white-space:nowrap!important;color:#f4d99e!important;text-shadow:0 1px 3px #000!important}
+.navitem.active{background:linear-gradient(180deg,#3b2a12aa,#20170caa)!important;box-shadow:inset 0 0 0 1px #d6a447,0 0 12px #d6a44744!important;transform:translateY(-4px)!important}
+.navitem.active span:first-child{background:radial-gradient(circle at 30% 20%,#fff9dc,#ffe6a0 25%,#e6b957 60%,#a66c20)!important;box-shadow:inset 0 2px 4px #fff,0 0 0 2px #e4bd68,0 4px 12px #d6a44788!important}
+.navitem:active{transform:scale(.94)!important}
+@media(max-width:390px){.navinner{gap:2px!important}.navitem{min-height:56px!important;font-size:9px!important}.navitem span:first-child{width:30px!important;height:30px!important;font-size:19px!important}}
