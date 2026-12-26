@@ -25,6 +25,9 @@ create index if not exists chat_group_messages_group_created_idx on public.chat_
 alter table public.chat_groups enable row level security;
 alter table public.chat_group_members enable row level security;
 alter table public.chat_group_messages enable row level security;
+grant select,insert,update on public.chat_groups to authenticated;
+grant select,insert,delete on public.chat_group_members to authenticated;
+grant select,insert on public.chat_group_messages to authenticated;
 drop policy if exists "chat groups member read" on public.chat_groups;
 create policy "chat groups member read" on public.chat_groups for select to authenticated using (
  exists(select 1 from public.chat_group_members m where m.group_id=id and m.user_id=auth.uid())
@@ -33,10 +36,9 @@ drop policy if exists "chat groups owner create" on public.chat_groups;
 create policy "chat groups owner create" on public.chat_groups for insert to authenticated with check (auth.uid()=owner_id);
 drop policy if exists "chat groups owner update" on public.chat_groups;
 create policy "chat groups owner update" on public.chat_groups for update to authenticated using (auth.uid()=owner_id) with check (auth.uid()=owner_id);
+drop policy if exists "chat members read own" on public.chat_group_members;
 drop policy if exists "chat members read own or owner" on public.chat_group_members;
-create policy "chat members read own or owner" on public.chat_group_members for select to authenticated using (
- user_id=auth.uid() or exists(select 1 from public.chat_groups g where g.id=group_id and g.owner_id=auth.uid())
-);
+create policy "chat members read own" on public.chat_group_members for select to authenticated using (user_id=auth.uid());
 drop policy if exists "chat members add self or owner" on public.chat_group_members;
 create policy "chat members add self or owner" on public.chat_group_members for insert to authenticated with check (
  user_id=auth.uid() or exists(select 1 from public.chat_groups g where g.id=group_id and g.owner_id=auth.uid())
