@@ -77,7 +77,27 @@ async function toggleFollow(id){if(!signed())return;if(id===session.user.id)retu
 async function toggleLike(id){if(!signed())return;const uid=session.user.id;const {data:existing,error:checkError}=await sb.from('likes').select('post_id').eq('post_id',id).eq('user_id',uid).maybeSingle();if(checkError){toast(checkError.message);return}if(existing){const {error}=await sb.from('likes').delete().eq('post_id',id).eq('user_id',uid);if(error){toast(error.message);return}}else{const {error}=await sb.from('likes').insert({post_id:id,user_id:uid});if(error&&error.code!=='23505'){toast(error.message);return}}await loadAll()}
 async function addComment(id){if(!signed())return;const text=prompt('نظر خود را بنویس:');if(!text?.trim())return;const {error}=await sb.from('comments').insert({post_id:id,user_id:session.user.id,text:text.trim()});if(error){toast(error.message);return}await loadAll();toast('نظر ثبت شد')}
 async function deletePost(id){if(!confirm('این پست حذف شود؟'))return;const {error}=await sb.from('posts').delete().eq('id',id).eq('user_id',session.user.id);if(error){toast(error.message);return}await loadAll();toast('پست حذف شد')}
-async function editProfile(){if(!signed())return;const name=prompt('نام نمایشی',me.name);if(name===null)return;const handle=prompt('نام کاربری بدون @',me.handle);if(handle===null)return;const bio=prompt('درباره من',me.bio||'');if(bio===null)return;const {error}=await sb.from('profiles').update({name:name.trim(),handle:handle.trim().replace(/^@/,''),bio}).eq('id',session.user.id);if(error){toast(error.message);return}await ensureProfile();await loadAll();toast('پروفایل ذخیره شد')}
+async function editProfile(){
+ if(!signed()){toast('اول وارد حساب شو');return}
+ if(!me){try{await ensureProfile()}catch(e){toast('دریافت پروفایل ناموفق: '+e.message);return}}
+ const name=prompt('نام نمایشی',me.name||'');
+ if(name===null)return;
+ const handle=prompt('نام کاربری بدون @',me.handle||'');
+ if(handle===null)return;
+ const bio=prompt('درباره من',me.bio||'');
+ if(bio===null)return;
+ const cleanName=name.trim();
+ const cleanHandle=handle.trim().replace(/^@/,'');
+ if(!cleanName||!cleanHandle){toast('نام و نام کاربری نمی‌توانند خالی باشند');return}
+ try{
+  const {data,error}=await sb.from('profiles').update({name:cleanName,handle:cleanHandle,bio:bio.trim(),updated_at:new Date().toISOString()}).eq('id',session.user.id).select('id,name,handle,bio,avatar_url').maybeSingle();
+  if(error){toast(error.code==='23505'?'این نام کاربری قبلاً استفاده شده است':error.message);return}
+  if(!data){toast('پروفایل در سرور تغییر نکرد؛ دسترسی ویرایش (RLS) یا شناسه حساب را باید بررسی کنیم.');return}
+  me={...me,...data};
+  await loadAll();
+  toast('پروفایل با موفقیت ذخیره شد');
+ }catch(e){toast('خطا در ویرایش پروفایل: '+(e.message||e))}
+}
 async function viewStory(id){const s=stories.find(x=>x.id===id);if(!s)return;if(session&&s.user_id!==session.user.id)sb.rpc('record_story_view',{p_story_id:id}).then(({error})=>{if(error)console.warn('ثبت بازدید استوری:',error.message)});let markup='';if(s.media_kind==='local-video'){if(s.user_id!==session?.user?.id)markup='<p>این ویدئو فقط روی گوشی منتشرکننده ذخیره شده است.</p>';else{try{const rec=await getLocalVideo('story:'+id);if(!rec)throw new Error('فایل در گوشی پیدا نشد');let url=localVideoUrls.get('story:'+id);if(!url){url=URL.createObjectURL(rec.blob);localVideoUrls.set('story:'+id,url)}markup='<video src="'+esc(url)+'" controls autoplay playsinline style="max-width:100%;max-height:80vh"></video>'}catch(e){markup='<p>فایل ویدئو در حافظه این گوشی پیدا نشد.</p>'}}}else{const url=s.media_url;markup=s.media_kind==='video'?'<video src="'+esc(url)+'" controls autoplay style="max-width:100%;max-height:80vh"></video>':'<img src="'+esc(url)+'" style="max-width:100%;max-height:80vh;object-fit:contain">'}$('storyViewer').innerHTML='<button class="close" data-action="close-story">×</button>'+markup+'<p>'+esc(person(s.user_id).name)+'</p>';$('storyViewer').classList.add('open')}
 async function searchUsers(){const q=$('searchInput').value.trim();if(!q){toast('نام یا نام کاربری را بنویس');return}const {data,error}=await sb.from('profiles').select('id,name,handle,avatar_url,bio').or('name.ilike.%'+q+'%,handle.ilike.%'+q+'%').limit(30);if(error){toast(error.message);return}searchResults=data||[];$('searchResults').innerHTML=searchResults.map(p=>'<div class="person">'+avatar(p.avatar_url,p.name)+'<div class="who"><b>'+esc(p.name)+'</b><small>@'+esc(p.handle)+'</small></div>'+(p.id===session?.user?.id?'': '<button class="btn secondary" data-action="follow" data-id="'+p.id+'">'+(following.includes(p.id)?'دنبال‌شده':'دنبال‌کردن')+'</button>')+'</div>').join('')||'<div class="empty">کاربری پیدا نشد.</div>'}
 async function loadMessages(){if(!signed())return;const {data,error}=await sb.from('messages').select('*').or('sender_id.eq.'+session.user.id+',recipient_id.eq.'+session.user.id).order('created_at',{ascending:true}).limit(200);if(error){$('messageList').textContent=error.message;return}const ids=[...new Set((data||[]).map(m=>m.sender_id===session.user.id?m.recipient_id:m.sender_id))];let pp={};if(ids.length){const q=await sb.from('profiles').select('id,name,handle').in('id',ids);(q.data||[]).forEach(p=>pp[p.id]=p)}$('messageList').innerHTML=(data||[]).map(m=>'<div class="message '+(m.sender_id===session.user.id?'mine':'')+'"><small>'+esc(m.sender_id===session.user.id?'من':pp[m.sender_id]?.name||'کاربر')+' · '+timeAgo(m.created_at)+'</small><div>'+esc(m.text)+'</div></div>').join('')||'<div class="empty">هنوز پیامی نیست.</div>'}
