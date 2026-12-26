@@ -75,3 +75,25 @@ revoke all on function public.ludo_respond_invite(uuid,boolean) from public;
 grant execute on function public.ludo_create_room(int) to authenticated;
 grant execute on function public.ludo_send_invite(uuid,uuid) to authenticated;
 grant execute on function public.ludo_respond_invite(uuid,boolean) to authenticated;
+
+
+-- Shared board state for the live game
+alter table public.ludo_rooms add column if not exists game_state jsonb not null default '{}'::jsonb;
+create or replace function public.ludo_set_state(p_room uuid,p_state jsonb)
+returns void language plpgsql security definer set search_path=public,auth as $$
+declare rm public.ludo_rooms; active_user uuid;
+begin
+ if auth.uid() is null then raise exception 'ورود لازم است'; end if;
+ select * into rm from public.ludo_rooms where id=p_room for update;
+ if not exists(select 1 from public.ludo_players where room_id=p_room and user_id=auth.uid()) then
+   raise exception 'عضو این اتاق نیستی';
+ end if;
+ active_user := (p_state->>'turn_user')::uuid;
+ if active_user is distinct from auth.uid() then
+   raise exception 'فقط نوبت بازیکن فعال اجازه تغییر صفحه را دارد';
+ end if;
+ if rm.status not in ('waiting','playing') then raise exception 'بازی تمام شده'; end if;
+ update public.ludo_rooms set game_state=p_state,status='playing' where id=p_room;
+end; $$;
+revoke all on function public.ludo_set_state(uuid,jsonb) from public;
+grant execute on function public.ludo_set_state(uuid,jsonb) to authenticated;
