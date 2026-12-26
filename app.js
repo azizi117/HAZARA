@@ -43,7 +43,26 @@ function renderProfile(){if(!me){$('profileContent').innerHTML='<div class="empt
 async function signUp(){const name=$('signupName').value.trim(),handle=$('signupHandle').value.trim().replace(/^@/,''),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!name||!handle||!email||password.length<6){toast('همه موارد را وارد کن؛ رمز حداقل ۶ حرف');return}const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,handle}}});if(error){toast(error.message);return}if(data.session){await authChanged(data.session);toast('حساب ساخته شد')}else toast('ثبت‌نام انجام شد؛ ایمیل تأیید را بررسی کن')}
 async function signIn(){const email=$('loginEmail').value.trim(),password=$('loginPassword').value;const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){toast(error.message);return}await authChanged(data.session);toast('خوش آمدی')}
 async function signOut(){const {error}=await sb.auth.signOut();if(error){toast(error.message);return}await authChanged(null);showPage('home');toast('از حساب خارج شدی')}
-async function upload(file){if(!file) return null;if(file.size>50*1024*1024)throw new Error('حجم فایل بیشتر از ۵۰ مگابایت است');const ext=(file.name.split('.').pop()||'dat').toLowerCase().replace(/[^a-z0-9]/g,'');const path=session.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error}=await sb.storage.from('hazara-media').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return sb.storage.from('hazara-media').getPublicUrl(path).data.publicUrl}
+async function upload(file){
+ if(!file)return null;
+ const maxSize=100*1024*1024;
+ if(file.size>maxSize)throw new Error('حجم فایل بیشتر از ۱۰۰ مگابایت است؛ ویدئو را کوتاه یا فشرده کن');
+ const ext=(file.name.split('.').pop()||'dat').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const mimeByExt={mp4:'video/mp4',m4v:'video/x-m4v',mov:'video/quicktime',webm:'video/webm',ogv:'video/ogg',3gp:'video/3gpp',3g2:'video/3gpp2',mkv:'video/x-matroska',avi:'video/x-msvideo',mpeg:'video/mpeg',mpg:'video/mpeg',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'};
+ const contentType=file.type||mimeByExt[ext]||'application/octet-stream';
+ if(contentType==='application/octet-stream')throw new Error('فرمت فایل شناخته نشد؛ لطفاً MP4 یا عکس JPG انتخاب کن');
+ const path=session.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+(ext||'dat');
+ const {error}=await sb.storage.from('hazara-media').upload(path,file,{upsert:false,contentType,cacheControl:'3600'});
+ if(error){
+  console.error('HAZARA upload error',error);
+  const msg=error.message||'خطای ناشناخته';
+  if(/row-level security|policy|permission|not authorized|unauthorized/i.test(msg))throw new Error('اجازه آپلود در Supabase داده نشده؛ فایل video_upload_fix.sql را در SQL Editor اجرا کن');
+  if(/mime|content.?type|not allowed/i.test(msg))throw new Error('فرمت این ویدئو در Storage مجاز نیست؛ فایل video_upload_fix.sql را اجرا کن');
+  if(/size|large|payload/i.test(msg))throw new Error('حجم ویدئو از محدودیت Storage بیشتر است');
+  throw new Error('آپلود ناموفق: '+msg);
+ }
+ return sb.storage.from('hazara-media').getPublicUrl(path).data.publicUrl;
+}
 async function publishPost(){if(!signed())return;const text=$('postText').value.trim(),file=$('postFile').files[0];if(!text&&!file){toast('متن یا عکس/ویدئو انتخاب کن');return}try{const media_url=await upload(file);const {error}=await sb.from('posts').insert({user_id:session.user.id,text,media_url,media_kind:file?.type.startsWith('video')?'video':'image'});if(error)throw error;$('postText').value='';$('postFile').value='';await loadAll();toast('پست منتشر شد')}catch(e){toast('خطا: '+e.message)}}
 async function publishStory(){if(!signed())return;const f=$('storyFile').files[0];if(!f){toast('عکس یا ویدئو انتخاب کن');return}try{const media_url=await upload(f);const {error}=await sb.from('stories').insert({user_id:session.user.id,media_url,media_kind:f.type.startsWith('video')?'video':'image'});if(error)throw error;$('storyFile').value='';await loadAll();toast('استوری تا ۲۴ ساعت نمایش داده می‌شود')}catch(e){toast('خطا: '+e.message)}}
 async function toggleFollow(id){if(!signed())return;if(id===session.user.id)return;const yes=following.includes(id);const q=yes?sb.from('follows').delete().eq('follower_id',session.user.id).eq('followed_id',id):sb.from('follows').insert({follower_id:session.user.id,followed_id:id});const {error}=await q;if(error){toast(error.message);return}following=yes?following.filter(x=>x!==id):[...following,id];renderAll();toast(yes?'دنبال‌کردن لغو شد':'کاربر دنبال شد')}
