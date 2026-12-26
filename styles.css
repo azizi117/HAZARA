@@ -168,3 +168,17 @@ main{padding-bottom:94px!important}
 /* HAZARA FX trading terminal */
 .fx-terminal,.fx-order-panel{margin:14px 0}.fx-terminal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.fx-terminal-head small{display:block;color:var(--muted,#9ba3b4);margin-top:5px}.fx-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.fx-summary>div{background:#101a29;border:1px solid #26384f;border-radius:14px;padding:12px}.fx-summary small{display:block;color:#aab5c5;font-size:12px}.fx-summary strong{display:block;font-size:21px;margin:6px 0;color:#7ce0bb}.fx-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-height:360px;overflow:auto}.fx-rate{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#111a27;border:1px solid #263448;border-radius:10px;padding:10px}.fx-rate b{font-size:13px}.fx-rate span{font-size:12px;color:#b8c5d5;text-align:left;direction:ltr}.fx-disclaimer{font-size:11px;color:#aab5c5;line-height:1.8}.fx-orders{display:grid;gap:10px}.fx-order{background:#111a27;border:1px solid #29394c;border-radius:14px;padding:13px}.fx-order-top{display:flex;justify-content:space-between;gap:8px}.fx-order-price{font-size:18px;font-weight:800;margin:8px 0}.fx-order-meta{font-size:12px;color:#aab5c5;line-height:1.9}.fx-order-actions{display:flex;gap:8px;margin-top:10px}.fx-order-actions .btn{flex:1}.fx-side-buy{color:#65d6a5}.fx-side-sell{color:#ffb36b}
 @media(min-width:650px){.fx-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Trading candlestick chart */
+.fx-chart{margin-top:14px;padding:14px;background:linear-gradient(145deg,#151e2b,#0d131d)}
+.fx-chart-head,.fx-chart-price{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fx-chart-head b{display:block;font-size:15px}.fx-chart-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.fx-chart-status{font-size:10px;color:var(--green)}
+.fx-chart-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.fx-chart-controls .field{min-width:0;padding:9px;font-size:12px}
+.fx-chart-price{margin:12px 0 8px}.fx-chart-price strong{font-size:20px;font-variant-numeric:tabular-nums}.fx-chart-price span{font-size:12px;font-weight:800}
+.fx-chart-canvas-wrap{height:260px;position:relative;background:#0a1019;border:1px solid #263448;border-radius:12px;overflow:hidden}
+#fxCandleCanvas{display:block;width:100%;height:100%}
+.fx-chart-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#b9c5d5}
+.fx-chart-legend span{display:flex;align-items:center;gap:5px}.fx-chart-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}.fx-chart-legend .up{background:#24c78a}.fx-chart-legend .down{background:#f05d72}
+.fx-chart-legend small{color:var(--muted)}.fx-chart-note{font-size:10px;line-height:1.8;color:var(--muted);margin:8px 0 0}
