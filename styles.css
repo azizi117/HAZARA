@@ -320,3 +320,13 @@ main{padding-bottom:94px!important}
 .fx-real-actions{margin-top:10px}
 .fx-real-actions .btn{width:100%;background:#74582a;color:#fff}
 @media(min-width:650px){.fx-account-switch,.fx-real-account,.fx-demo{max-width:100%}}
+
+/* Demo trade lifecycle */
+.fx-demo-trade{align-items:center;flex-wrap:wrap}
+.fx-demo-trade>div{min-width:0;flex:1}
+.demo-profit{color:#75e0b4!important}.demo-loss{color:#ff8292!important}
+.demo-close{background:#a83b50!important;color:#fff!important;padding:7px 10px!important;font-size:10px!important;white-space:nowrap}
+.fx-demo-stats{display:grid;gap:6px;margin-top:8px}
+.fx-demo-stats span{display:flex;justify-content:space-between;gap:8px;padding:8px;background:#101a29;border:1px solid #28394c;border-radius:8px;font-size:10px;color:#aab8c8}
+.fx-demo-stats b{direction:ltr}
+.fx-demo-assets{margin-top:12px}.fx-demo-assets h4{font-size:12px;margin:0 0 8px}
