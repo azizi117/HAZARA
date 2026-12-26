@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090b10">
 <meta name="description" content="هزاره‌جات؛ شبکه اجتماعی مردم و فرهنگ بامیان">
 <title>هزاره‌جات | HAZARA JAT</title>
-<link rel="stylesheet" href="./styles.css?v=forex-layout-fix-2">
+<link rel="stylesheet" href="./styles.css?v=demo-layout-2">
 
 </head>
 <body>
@@ -58,21 +58,6 @@
    <div class="fx-chart-canvas-wrap"><iframe id="fxTradingViewFrame" title="نمودار کندلی بازار" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
    <div class="fx-chart-legend"><span><i class="up"></i> صعودی</span><span><i class="down"></i> نزولی</span><small>منبع نمودار: TradingView</small></div>
   </section>
-<section class="panel usdt-wallet-panel" id="hazaraWallet">
-  <div class="usdt-wallet-heading"><span class="fx-kicker">NON-CUSTODIAL WALLET</span><h3>کیف پول اختصاصی تتر</h3><p class="muted">کیف پول شخصی خودت را وصل کن. کلید خصوصی و عبارت بازیابی در اختیار خودت می‌ماند.</p></div>
-  <div class="wallet-connect-grid">
-   <article class="wallet-connect-card"><div class="wallet-network-icon">Ξ</div><div><b>اتریوم / بایننس‌اسمارت‌چین</b><small>یک آدرس مشترک برای ERC20 و BEP20</small></div><button class="btn" id="walletConnectEvm">اتصال کیف پول</button><div class="wallet-address" id="walletEvmAddress">هنوز متصل نشده</div><div class="wallet-copy-row"><button class="btn secondary" id="walletCopyEvm" disabled>کپی آدرس</button><span id="walletEvmStatus">MetaMask یا کیف پول سازگار</span></div></article>
-   <article class="wallet-connect-card"><div class="wallet-network-icon tron">T</div><div><b>شبکه ترون</b><small>آدرس اختصاصی TRC20</small></div><button class="btn" id="walletConnectTron">اتصال TronLink</button><div class="wallet-address" id="walletTronAddress">هنوز متصل نشده</div><div class="wallet-copy-row"><button class="btn secondary" id="walletCopyTron" disabled>کپی آدرس</button><span id="walletTronStatus">نیازمند افزونه یا اپ TronLink</span></div></article>
-  </div>
-  <div class="wallet-security-note"><b>امنیت مهم</b><p>عبارت بازیابی یا کلید خصوصی را در هزاره‌جات یا برای هیچ‌کس ارسال نکن. فقط آدرس عمومی کیف پول ذخیره می‌شود. اتصال کیف پول به معنی فعال‌شدن واریز، برداشت یا نمایش موجودی نیست.</p></div>
-  <div id="walletLoginHint" class="wallet-login-hint">برای ذخیره آدرس‌ها در حساب هزاره‌جات، ابتدا وارد حساب کاربری شو.</div>
- </section>
-<div class="fx-terminal panel">
-   <div class="fx-terminal-head"><div><b>بازارها و قیمت دارایی‌ها</b><small>برای انتخاب دارایی و آماده‌کردن فرم معامله، روی نماد بزن</small></div></div>
-   <input id="fxSearch" class="field" placeholder="جست‌وجوی نماد یا نام دارایی؛ BTC، تتر، افغانی...">
-   <div class="fx-rates" id="fxRates"><div class="empty">در حال دریافت قیمت‌ها…</div></div>
-   <p class="fx-disclaimer">قیمت‌ها نرخ مرجع هستند؛ نرخ صرافی و قیمت نهایی معامله ممکن است متفاوت باشد.</p>
-  </div>
 <section class="fx-demo panel" id="fxDemoTrading">
   <div class="fx-demo-head"><div><span class="fx-kicker">PAPER TRADING</span><h3>معامله دمو</h3><small>معامله آزمایشی با قیمت‌های مرجع بازار</small></div><span class="fx-demo-pill">حساب آزمایشی</span></div>
   <div class="fx-demo-balance"><div><small>سرمایه مجازی باقی‌مانده</small><strong id="fxDemoCash">$1,000.00</strong></div><div><small>ارزش کل حساب</small><strong id="fxDemoEquity">$1,000.00</strong></div><div><small>سود و زیان کل</small><strong id="fxDemoPnl">$0.00</strong></div></div>
@@ -159,7 +144,7 @@
 <script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>')}</script>
 <script src="./app-story-final-20261226.js?v=marketplace-23"></script>
 <script src="./marketplace.js?v=marketplace-23"></script>
-<script src="./fx-market.js?v=forex-layout-1"></script>
+<script src="./fx-market.js?v=demo-layout-2"></script>
 <script src="./wallet.js?v=forex-layout-1"></script>
 <script src="./fx-candles.js?v=forex-layout-1"></script>
 <script src="./language.js?v=e3b2696"></script>
