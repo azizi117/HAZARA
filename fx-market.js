@@ -4,7 +4,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=(n,d=2)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(Number(n)||0);
  const toast=m=>{const t=$('toast');if(t){t.textContent=m;t.style.display='block';clearTimeout(window.hazaraFxToast);window.hazaraFxToast=setTimeout(()=>t.style.display='none',3200)}};
- let rates={},cryptoRates={},lastRateAt=null,orders=[],currentUser=null,ws=null,wsRetry=null,cryptoPoll=null;
+ let rates={},cryptoRates={},lastRateAt=null,orders=[],currentUser=null,ws=null,wsRetry=null,cryptoPoll=null,showAllAssets=false;
  const currencies=['AFN','IRR','USD','EUR','GBP','PKR','AED','SAR','TRY','CAD','AUD','INR','CNY','JPY','CHF','NOK','SEK','DKK','BDT','LKR','NPR','RUB','ZAR','BRL','MXN','SGD','MYR','THB','KRW','NZD'];
  const names={AFN:'افغانی افغانستان',IRR:'ریال ایران',USD:'دالر آمریکا',EUR:'یورو',GBP:'پوند',PKR:'روپیه پاکستان',AED:'درهم امارات',SAR:'ریال سعودی',TRY:'لیر ترکیه',CAD:'دالر کانادا',AUD:'دالر استرالیا',INR:'روپیه هند',CNY:'یوان چین',JPY:'ین جاپان',CHF:'فرانک سوییس',NOK:'کرون ناروی',SEK:'کرون سویدن',DKK:'کرون دانمارک',BDT:'تاکای بنگلادش',LKR:'روپیه سریلانکا',NPR:'روپیه نیپال',RUB:'روبل روسیه',ZAR:'رند آفریقای جنوبی',BRL:'رئال برزیل',MXN:'پزوی مکزیک',SGD:'دالر سنگاپور',MYR:'رینگیت مالزی',THB:'بات تایلند',KRW:'وون کوریای جنوبی',NZD:'دالر نیوزیلند'};
  async function loadRates(){
@@ -22,15 +22,19 @@
  function renderRates(){
   const root=$('fxRates');if(!root)return;
   const q=($('fxSearch')?.value||'').trim().toUpperCase();
+  const showAll=showAllAssets||!!q;
   const coins=[['BTC','بیت‌کوین','bitcoin'],['ETH','اتریوم','ethereum'],['TON','تون','the-open-network'],['TRX','ترون','tron'],['DOGE','دوج‌کوین','dogecoin'],['USDT','تتر','tether'],['GOLD','طلا (توکن با پشتوانه طلا)','pax-gold'],['SILVER','نقره (توکن با پشتوانه نقره)','kinesis-silver']];
-  const crypto=coins.filter(x=>cryptoRates[x[2]]?.usd&&(!q||x[0].includes(q)||x[1].toUpperCase().includes(q))).map(x=>{
+  const cryptoAll=coins.filter(x=>cryptoRates[x[2]]?.usd&&(!q||x[0].includes(q)||x[1].toUpperCase().includes(q)));
+  const fiatAll=currencies.filter(c=>rates[c]&&(!q||c.includes(q)||String(names[c]||'').toUpperCase().includes(q)));
+  const crypto=cryptoAll.slice(0,showAll?cryptoAll.length:8).map(x=>{
    const usd=Number(cryptoRates[x[2]].usd),irr=usd*(Number(rates.IRR)||0);
    return '<button type="button" class="fx-rate fx-crypto-rate" data-fx-pick="'+x[0]+'"><b>'+x[0]+'<small>'+x[1]+'</small></b><span><strong>$'+fmt(usd,2)+'</strong><small class="fx-irr-price">'+fmt(irr,0)+' ریال</small></span><i>انتخاب</i></button>';
   }).join('');
-  const fiat=currencies.filter(c=>rates[c]&&(!q||c.includes(q)||String(names[c]||'').toUpperCase().includes(q))).map(c=>
+  const fiat=fiatAll.slice(0,showAll?fiatAll.length:6).map(c=>
    '<button type="button" class="fx-rate" data-fx-pick="'+c+'"><b>'+c+'<small>'+esc(names[c]||c)+'</small></b><span>'+fmt(rates[c],c==='IRR'?0:4)+' / USD</span><i>انتخاب</i></button>'
   ).join('');
   root.innerHTML='<div class="fx-market-subtitle">رمزارزها و فلزات دیجیتال</div>'+(crypto||'<div class="empty">قیمت رمزارزها در حال اتصال است…</div>')+'<div class="fx-market-subtitle">ارزهای رسمی جهان · ارزش هر واحد در برابر دالر</div>'+(fiat||'<div class="empty">ارزی پیدا نشد.</div>');
+  const more=$('fxShowAll');if(more){more.textContent=showAll?'نمایش کمتر':'نمایش همه توکن‌ها';more.style.display=q?'none':'';}
  }
  function selectMarketAsset(code){
   const asset=$('fxAsset'),chart=$('fxChartAsset');
@@ -154,6 +158,7 @@
   }
  });
  $('fxSearch')?.addEventListener('input',renderRates);
+ $('fxShowAll')?.addEventListener('click',()=>{showAllAssets=!showAllAssets;renderRates()});
  $('fxQuote')?.addEventListener('change',()=>selectMarketAsset($('fxAsset')?.value||'BTC'));
  $('fxAsset')?.addEventListener('change',()=>selectMarketAsset($('fxAsset').value));
  $('fxSubmit')?.addEventListener('click',submitOrder);

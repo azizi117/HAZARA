@@ -73,23 +73,35 @@
    <div class="fx-rates" id="fxRates"><div class="empty">در حال دریافت قیمت‌ها…</div></div>
    <p class="fx-disclaimer">قیمت‌ها نرخ مرجع هستند؛ نرخ صرافی و قیمت نهایی معامله ممکن است متفاوت باشد.</p>
   </div>
-<div class="fx-trade-layout">
-   <section class="panel fx-order-panel">
-    <span class="fx-kicker">PLACE AN OFFER</span><h3>ثبت سفارش خرید و فروش</h3><p class="muted">دارایی، مقدار و قیمت پیشنهادی خود را وارد کن.</p>
-    <div class="grid2"><select id="fxSide" class="field"><option value="buy">خرید</option><option value="sell">فروش</option></select><select id="fxAsset" class="field"><option value="BTC">بیت‌کوین BTC</option><option value="ETH">اتریوم ETH</option><option value="TON">تون TON</option><option value="TRX">ترون TRX</option><option value="DOGE">دوج‌کوین DOGE</option><option value="USDT">تتر USDT</option><option value="GOLD">طلا GOLD</option><option value="SILVER">نقره SILVER</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="USDCHF">USD / CHF</option><option value="USDCAD">USD / CAD</option><option value="AUDUSD">AUD / USD</option><option value="NZDUSD">NZD / USD</option><option value="EURGBP">EUR / GBP</option><option value="EURJPY">EUR / JPY</option><option value="GBPJPY">GBP / JPY</option><option value="USDCNH">USD / CNH</option><option value="USDTRY">USD / TRY</option></select></div>
-    <div class="grid2"><input id="fxAmount" class="field" type="number" min="0.00000001" step="any" placeholder="مقدار دارایی"><select id="fxQuote" class="field"><option value="IRR">ریال ایران IRR</option><option value="USDT">تتر USDT</option><option value="USD">دالر USD</option><option value="GBP">پوند GBP</option><option value="JPY">ین JPY</option><option value="CHF">فرانک CHF</option><option value="CAD">دالر کانادا CAD</option><option value="CNH">یوان CNH</option><option value="TRY">لیر TRY</option></select></div>
-    <input id="fxPrice" class="field" type="number" min="0.00000001" step="any" placeholder="قیمت هر واحد">
-    <div class="fx-price-hint">قیمت را با توجه به نرخ مرجع وارد کن؛ قیمت خودکار تضمین معامله نیست.</div>
-    <div class="grid2"><input id="fxLocation" class="field" maxlength="80" placeholder="شهر / کشور"><input id="fxContact" class="field" maxlength="120" placeholder="راه تماس (اختیاری)"></div>
-    <textarea id="fxNote" class="field" rows="2" maxlength="500" placeholder="توضیحات و شرایط تحویل"></textarea>
-    <button class="btn" id="fxSubmit" style="width:100%">ثبت سفارش در دفتر بازار</button>
-    <small class="muted">این نسخه دفتر پیشنهادهاست؛ اجرای واقعی معامله، کیف پول، واریز و برداشت هنوز فعال نیست.</small>
-   </section>
-   <section class="panel fx-book-panel"><div class="fx-book-head"><div><span class="fx-kicker">OPEN ORDERS</span><h3>دفتر سفارش‌های بازار</h3></div><button class="btn secondary" id="fxOrdersRefresh">تازه‌سازی</button></div>
-    <div class="market-filters"><select id="fxOrderAsset" class="field"><option value="">همه دارایی‌ها</option><option value="BTC">BTC بیت‌کوین</option><option value="ETH">ETH اتریوم</option><option value="TON">TON تون</option><option value="TRX">TRX ترون</option><option value="DOGE">DOGE دوج‌کوین</option><option value="USDT">USDT تتر</option><option value="GOLD">GOLD طلا</option><option value="SILVER">SILVER نقره</option><option value="AFN">AFN افغانی</option><option value="USD">USD دالر</option><option value="EUR">EUR یورو</option><option value="IRR">IRR ریال ایران</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="USDCHF">USD / CHF</option><option value="USDCAD">USD / CAD</option><option value="AUDUSD">AUD / USD</option><option value="NZDUSD">NZD / USD</option><option value="EURGBP">EUR / GBP</option><option value="EURJPY">EUR / JPY</option><option value="GBPJPY">GBP / JPY</option><option value="USDCNH">USD / CNH</option><option value="USDTRY">USD / TRY</option></select><select id="fxOrderSide" class="field"><option value="">خرید و فروش</option><option value="buy">فقط خرید</option><option value="sell">فقط فروش</option></select></div>
-    <div id="fxOrders" class="fx-orders"><div class="empty">در حال بارگذاری دفتر سفارش…</div></div>
-   </section>
+<section class="fx-demo panel" id="fxDemoTrading">
+  <div class="fx-demo-head"><div><span class="fx-kicker">PAPER TRADING</span><h3>معامله دمو</h3><small>معامله آزمایشی با قیمت‌های مرجع بازار</small></div><span class="fx-demo-pill">حساب آزمایشی</span></div>
+  <div class="fx-demo-balance"><div><small>سرمایه مجازی باقی‌مانده</small><strong id="fxDemoCash">$1,000.00</strong></div><div><small>ارزش کل حساب</small><strong id="fxDemoEquity">$1,000.00</strong></div><div><small>سود و زیان کل</small><strong id="fxDemoPnl">$0.00</strong></div></div>
+  <div class="fx-demo-form">
+   <label>دارایی<select id="fxDemoAsset" class="field"><option value="BTC">BTC / USD</option><option value="ETH">ETH / USD</option><option value="TON">TON / USD</option><option value="TRX">TRX / USD</option><option value="DOGE">DOGE / USD</option><option value="USDT">USDT / USD</option><option value="GOLD">GOLD / USD</option><option value="SILVER">SILVER / USD</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="USDCHF">USD / CHF</option><option value="USDCAD">USD / CAD</option><option value="AUDUSD">AUD / USD</option><option value="NZDUSD">NZD / USD</option><option value="EURGBP">EUR / GBP</option><option value="EURJPY">EUR / JPY</option><option value="GBPJPY">GBP / JPY</option><option value="USDCNH">USD / CNH</option><option value="USDTRY">USD / TRY</option></select></label>
+   <label>مبلغ معامله (دلار)<input id="fxDemoAmount" class="field" type="number" min="1" max="1000" step="1" value="100"></label>
+   <div class="fx-demo-quote"><small>قیمت مرجع هر واحد</small><strong id="fxDemoPrice">در حال دریافت قیمت…</strong><small id="fxDemoUnits">—</small></div>
+   <div class="fx-demo-actions"><button class="btn fx-demo-buy" id="fxDemoBuy">خرید دمو</button><button class="btn fx-demo-sell" id="fxDemoSell">فروش دمو</button></div>
+   <small class="fx-demo-note">فروش فقط از موجودی دارایی خریداری‌شده انجام می‌شود. هیچ سفارش به بازار واقعی ارسال نمی‌شود.</small>
   </div>
+  <div class="fx-demo-lower"><section><h4>دارایی‌های حساب دمو</h4><div id="fxDemoPositions" class="fx-demo-list">هنوز دارایی‌ای نخریده‌ای.</div></section><section><h4>تاریخچه معاملات</h4><div id="fxDemoHistory" class="fx-demo-list">هنوز معامله‌ای انجام نشده.</div></section></div>
+  <button class="btn secondary fx-demo-reset" id="fxDemoReset">بازنشانی حساب به ۱۰۰۰ دلار</button>
+ </section>
+ <section class="panel usdt-wallet-panel" id="hazaraWallet">
+  <div class="usdt-wallet-heading"><span class="fx-kicker">NON-CUSTODIAL WALLET</span><h3>کیف پول اختصاصی تتر</h3><p class="muted">کیف پول شخصی خودت را وصل کن. کلید خصوصی و عبارت بازیابی در اختیار خودت می‌ماند.</p></div>
+  <div class="wallet-connect-grid">
+   <article class="wallet-connect-card"><div class="wallet-network-icon">Ξ</div><div><b>اتریوم / بایننس‌اسمارت‌چین</b><small>یک آدرس مشترک برای ERC20 و BEP20</small></div><button class="btn" id="walletConnectEvm">اتصال کیف پول</button><div class="wallet-address" id="walletEvmAddress">هنوز متصل نشده</div><div class="wallet-copy-row"><button class="btn secondary" id="walletCopyEvm" disabled>کپی آدرس</button><span id="walletEvmStatus">MetaMask یا کیف پول سازگار</span></div></article>
+   <article class="wallet-connect-card"><div class="wallet-network-icon tron">T</div><div><b>شبکه ترون</b><small>آدرس اختصاصی TRC20</small></div><button class="btn" id="walletConnectTron">اتصال TronLink</button><div class="wallet-address" id="walletTronAddress">هنوز متصل نشده</div><div class="wallet-copy-row"><button class="btn secondary" id="walletCopyTron" disabled>کپی آدرس</button><span id="walletTronStatus">نیازمند افزونه یا اپ TronLink</span></div></article>
+  </div>
+  <div class="wallet-security-note"><b>امنیت مهم</b><p>عبارت بازیابی یا کلید خصوصی را در هزاره‌جات یا برای هیچ‌کس ارسال نکن. فقط آدرس عمومی کیف پول ذخیره می‌شود. اتصال کیف پول به معنی فعال‌شدن واریز، برداشت یا نمایش موجودی نیست.</p></div>
+  <div id="walletLoginHint" class="wallet-login-hint">برای ذخیره آدرس‌ها در حساب هزاره‌جات، ابتدا وارد حساب کاربری شو.</div>
+ </section>
+ <div class="fx-terminal panel">
+   <div class="fx-terminal-head"><div><b>همه توکن‌ها و ارزها</b><small>قیمت‌ها را ببین و برای نمودار یا سفارش انتخاب کن</small></div><button class="btn secondary" id="fxShowAll">نمایش همه توکن‌ها</button></div>
+   <input id="fxSearch" class="field" placeholder="جست‌وجوی نماد یا نام دارایی؛ BTC، تتر، افغانی...">
+   <div class="fx-rates" id="fxRates"><div class="empty">در حال دریافت قیمت‌ها…</div></div>
+   <p class="fx-disclaimer">قیمت‌ها نرخ مرجع هستند؛ معامله دمو با سرمایه مجازی انجام می‌شود و به بازار واقعی وصل نیست.</p>
+  </div>
+ 
 <div><small>آخرین نرخ مرجع</small><b id="fxUpdated">—</b></div><div><small>دارایی‌های قابل مشاهده</small><b>۳۷+ بازار</b></div><div><small>وضعیت</small><b class="fx-online">نرخ‌های مرجع</b></div></div>
   
   
@@ -152,5 +164,6 @@
 <script src="./fx-candles.js?v=forex-layout-1"></script>
 <script src="./language.js?v=e3b2696"></script>
 <script src="./car-game.js?v=20261226-real-engine-motion-10"></script>
+<script src="demo-trading.js?v=demo-1000-1"></script>
 </body>
 </html>

@@ -270,3 +270,38 @@ main{padding-bottom:94px!important}
 .fx-exchange .fx-market-subtitle{margin-top:10px;}
 @media(min-width:650px){.fx-exchange .fx-rates{grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media(max-width:370px){.fx-exchange .fx-rates{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* HAZARA demo exchange layout */
+.fx-exchange .fx-ticker-strip{display:none!important}
+.fx-exchange .fx-chart{display:block;width:100%;margin:12px 0 14px;float:none;clear:both}
+.fx-exchange .fx-chart-canvas-wrap{width:100%;height:430px}
+.fx-exchange .fx-chart-canvas-wrap iframe{width:100%;height:100%;border:0;display:block}
+.fx-demo{margin:0 0 14px;padding:15px}
+.fx-demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fx-demo-head h3{margin:4px 0;font-size:18px}
+.fx-demo-head small{color:var(--muted);font-size:11px}
+.fx-demo-pill{border:1px solid #3b8f70;color:#80e1b5;border-radius:20px;padding:5px 9px;font-size:10px;white-space:nowrap}
+.fx-demo-balance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.fx-demo-balance>div{background:#101a29;border:1px solid #2a3a4d;border-radius:11px;padding:10px;min-width:0}
+.fx-demo-balance small{display:block;color:#9eafc2;font-size:10px}
+.fx-demo-balance strong{display:block;font-size:clamp(13px,3vw,18px);margin-top:5px;direction:ltr;text-align:right;white-space:nowrap}
+.fx-demo-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fx-demo-form label{display:grid;gap:5px;color:#b8c5d5;font-size:11px}
+.fx-demo-quote{grid-column:1/-1;background:#101a29;border:1px solid #2a3a4d;border-radius:11px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fx-demo-quote small{font-size:10px;color:#9eafc2}
+.fx-demo-quote strong{font-size:14px;direction:ltr}
+.fx-demo-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fx-demo-buy{background:#087b55!important;color:white!important}.fx-demo-sell{background:#a83b50!important;color:white!important}
+.fx-demo-note{grid-column:1/-1;color:#9eafc2;font-size:10px;line-height:1.7}
+.fx-demo-lower{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fx-demo-lower h4{font-size:12px;margin:0 0 8px}
+.fx-demo-list{display:grid;gap:6px;color:#aab8c8;font-size:11px;max-height:210px;overflow:auto}
+.fx-demo-row{display:flex;justify-content:space-between;gap:8px;padding:8px;background:#101a29;border:1px solid #28394c;border-radius:8px}
+.fx-demo-row b{color:#f3f6fa}.fx-demo-row small{display:block;color:#9eafc2}
+.fx-demo-reset{width:100%;margin-top:13px}
+.fx-exchange .fx-rates{grid-template-columns:repeat(3,minmax(0,1fr));max-height:330px}
+.fx-exchange .fx-rate{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:center;min-height:65px;padding:8px 6px;gap:4px}
+.fx-exchange .fx-rate b{font-size:11px}.fx-exchange .fx-rate b small{font-size:9px}
+.fx-exchange .fx-rate span{text-align:center;font-size:10px}.fx-exchange .fx-rate span strong{font-size:11px}
+@media(min-width:650px){.fx-exchange .fx-rates{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.fx-demo-lower{grid-template-columns:1fr}.fx-demo-balance{gap:5px}.fx-demo-balance>div{padding:8px 6px}.fx-demo-form{grid-template-columns:1fr 1fr}.fx-exchange .fx-chart-canvas-wrap{height:350px}}
