@@ -62,8 +62,8 @@ async function upload(file){
  if(error){
   console.error('HAZARA upload error',error);
   const msg=error.message||'خطای ناشناخته';
-  if(/row-level security|policy|permission|not authorized|unauthorized/i.test(msg))throw new Error('اجازه آپلود در Supabase داده نشده؛ فایل video_upload_fix.sql را در SQL Editor اجرا کن');
-  if(/mime|content.?type|not allowed/i.test(msg))throw new Error('فرمت این ویدئو در Storage مجاز نیست؛ فایل video_upload_fix.sql را اجرا کن');
+  if(/row-level security|policy|permission|not authorized|unauthorized/i.test(msg))throw new Error('اجازه آپلود در سرور داده نشده؛ باید سیاست‌های Storage را در Supabase فعال کنیم');
+  if(/mime|content.?type|not allowed/i.test(msg))throw new Error('فرمت فایل در Storage مجاز نیست؛ JPG یا PNG را امتحان کن');
   if(/size|large|payload/i.test(msg))throw new Error('حجم ویدئو از محدودیت Storage بیشتر است');
   throw new Error('آپلود ناموفق: '+msg);
  }
