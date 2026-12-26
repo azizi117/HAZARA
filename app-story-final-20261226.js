@@ -157,11 +157,12 @@ async function createSpace(kind){
  if(name===null)return;
  const clean=name.trim();if(!clean){toast('نام را وارد کن');return}
  const description=(prompt('توضیح کوتاه (اختیاری):')||'').trim();
- const {data,error}=await sb.from('chat_groups').insert({name:clean,description,kind,owner_id:session.user.id}).select('*').single();
+ const spaceId=crypto.randomUUID();
+ const {error}=await sb.from('chat_groups').insert({id:spaceId,name:clean,description,kind,owner_id:session.user.id});
  if(error){toast('ساخت فضا ناموفق: '+error.message);return}
- const {error:memberError}=await sb.from('chat_group_members').insert({group_id:data.id,user_id:session.user.id,role:'owner'});
+ const {error:memberError}=await sb.from('chat_group_members').insert({group_id:spaceId,user_id:session.user.id,role:'owner'});
  if(memberError){toast('فضا ساخته شد اما عضویت سازنده ثبت نشد: '+memberError.message);return}
- currentChatId=data.id;currentChatMode='group';await loadMessages();toast(kind==='channel'?'کانال ساخته شد':'گروه ساخته شد');
+ currentChatId=spaceId;currentChatMode='group';await loadMessages();toast(kind==='channel'?'کانال ساخته شد':'گروه ساخته شد');
 }
 async function addSpaceMember(id){
  if(!signed())return;
