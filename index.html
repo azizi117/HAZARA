@@ -33,6 +33,10 @@
 <section class="page" id="page-profile">
  <div class="section-title"><h2>پروفایل من</h2><button class="btn secondary" data-action="edit-profile">ویرایش پروفایل</button></div><div id="profileContent"></div><input id="avatarFile" type="file" accept="image/*" hidden>
 </section>
+<section class="page" id="page-music">
+ <div class="section-title"><h2>جست‌وجوی آهنگ و فیلم</h2><span class="badge">YouTube · Aparat</span></div>
+ <div class="panel music-search-panel"><p class="muted">نام آهنگ، خواننده یا فیلم را بنویس؛ سپس از یوتیوب یا آپارات جست‌وجو کن. لینک ویدئو را وارد کن تا همین‌جا پخش شود.</p><input class="field" id="musicQuery" placeholder="نام آهنگ یا فیلم..."><div class="music-search-actions"><button class="btn" id="youtubeSearch">جست‌وجو در یوتیوب</button><button class="btn secondary" id="aparatSearch">جست‌وجو در آپارات</button></div><input class="field" id="musicUrl" placeholder="لینک ویدئوی یوتیوب یا آپارات را اینجا بگذار"><button class="btn" id="playMusic" style="width:100%">پخش در همین صفحه</button><div id="musicPlayer" class="music-player"><div class="empty">پس از وارد کردن لینک، پخش‌کننده اینجا نمایش داده می‌شود.</div></div></div>
+</section>
 <section class="page" id="page-search">
  <div class="section-title"><h2>کشف کاربران</h2></div>
  <div class="searchrow"><input class="field" id="searchInput" placeholder="نام یا نام کاربری..."><button class="btn" id="searchBtn">جست‌وجو</button></div>
@@ -70,6 +74,7 @@
  <button class="navitem active" data-action="nav" data-page="home"><span>⌂</span><span>خانه</span></button>
  <button class="navitem" data-action="nav" data-page="videos"><span>▶</span><span>ویدئو</span></button>
  <button class="navitem" data-action="nav" data-page="search"><span>⌕</span><span>جست‌وجو</span></button>
+ <button class="navitem" data-action="nav" data-page="music"><span>♫</span><span>آهنگ/فیلم</span></button>
  <button class="navitem" data-action="nav" data-page="wordgame"><span>✧</span><span>بازی</span></button>
  <button class="navitem" data-action="nav" data-page="messages"><span>✉</span><span>پیام</span></button>
  <button class="navitem" data-action="nav" data-page="earn"><span>◈</span><span>درآمد</span></button>
@@ -83,5 +88,6 @@
 <script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>')}</script>
 <script src="./app-story-final-20261226.js?v=personal-avatar-20261226"></script>
 <script src="./language.js?v=e3b2696"></script>
+<script src="./music-search.js?v=1"></script>
 </body>
 </html>
