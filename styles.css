@@ -257,3 +257,16 @@ main{padding-bottom:94px!important}
 .fx-order-panel h3:after{content:' · فارکس و دارایی‌ها';color:#62d8b0;font-size:11px}
 @media(min-width:760px){.fx-exchange .fx-rates{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.fx-exchange .fx-rates{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-exchange .fx-chart-canvas-wrap{height:390px}}
+
+/* Compact bottom asset tiles: keep currencies out of the chart selectors */
+.fx-exchange .fx-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:300px;overflow-y:auto;}
+.fx-exchange .fx-rate{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;min-width:0;min-height:66px;padding:8px 7px;border-radius:10px;text-align:center;}
+.fx-exchange .fx-rate b{font-size:11px;line-height:1.35;}
+.fx-exchange .fx-rate b small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fx-exchange .fx-rate span{font-size:10px;text-align:center;line-height:1.4;}
+.fx-exchange .fx-rate span strong{font-size:11px;}
+.fx-exchange .fx-rate span small{font-size:9px;}
+.fx-exchange .fx-rate>i{display:none!important;}
+.fx-exchange .fx-market-subtitle{margin-top:10px;}
+@media(min-width:650px){.fx-exchange .fx-rates{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:370px){.fx-exchange .fx-rates{grid-template-columns:repeat(3,minmax(0,1fr));}}
