@@ -50,13 +50,13 @@ async function loadAll(){try{
 const [p,s,f,fr,l,c]=await Promise.all([
 sb.from('posts').select('*').order('created_at',{ascending:false}).limit(100),
 sb.from('stories').select('*').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(100),
-sb.from('follows').select('followed_id').eq('follower_id',session.user.id),
-sb.from('follows').select('follower_id').eq('followed_id',session.user.id),
+sb.from('follows').select('following_id').eq('follower_id',session.user.id),
+sb.from('follows').select('follower_id').eq('following_id',session.user.id),
 sb.from('likes').select('post_id,user_id'),
 sb.from('comments').select('*').order('created_at',{ascending:true}).limit(500)
 ]);
 for(const x of [p,s,f,fr,l,c])if(x.error)throw x.error;
-posts=p.data||[];stories=s.data||[];following=(f.data||[]).map(x=>x.followed_id);followers=(fr.data||[]).map(x=>x.follower_id);likes=l.data||[];comments=c.data||[];
+posts=p.data||[];stories=s.data||[];following=(f.data||[]).map(x=>x.following_id);followers=(fr.data||[]).map(x=>x.follower_id);likes=l.data||[];comments=c.data||[];
 const ids=[...new Set([session.user.id,...following,...followers,...posts.map(x=>x.user_id),...stories.map(x=>x.user_id),...comments.map(x=>x.user_id)])];
 people={};if(ids.length){const q=await sb.from('profiles').select('id,name,handle,avatar_url,bio').in('id',ids);if(q.error)throw q.error;(q.data||[]).forEach(x=>people[x.id]=x)}
 renderAll();
@@ -103,7 +103,7 @@ function isVideoFile(file){return /^video\//i.test(file?.type||'')||/\.(mp4|m4v|
 function isImageFile(file){return /^image\//i.test(file?.type||'')||/\.(jpe?g|png|webp|gif)$/i.test(file?.name||'')}
 async function publishPost(){if(!signed())return;const text=$('postText').value.trim(),file=$('postFile').files[0];if(!text&&!file){toast('متن یا عکس یا ویدئو انتخاب کن');return}if(file&&!isImageFile(file)&&!isVideoFile(file)){toast('فرمت فایل پشتیبانی نمی‌شود؛ عکس یا ویدئوی MP4 انتخاب کن');$('postFile').value='';$('postFileName').textContent='';return}try{let media_url=null;if(file)media_url=await upload(file);const {error}=await sb.from('posts').insert({user_id:session.user.id,text,media_url}).select('id').single();if(error)throw error;$('postText').value='';$('postFile').value='';$('postFileName').textContent='';await loadAll();toast('پست منتشر شد')}catch(e){console.error('publishPost failed',e);toast('خطا در انتشار پست: '+(e.message||'خطای نامشخص'))}}
 async function publishStory(){if(!signed())return;const f=$('storyFile').files[0];if(!f){toast('عکس یا ویدئو انتخاب کن');return}if(!isImageFile(f)&&!isVideoFile(f)){toast('فرمت فایل پشتیبانی نمی‌شود؛ عکس یا ویدئو انتخاب کن');return}try{const media_url=await upload(f);const {error}=await sb.from('stories').insert({user_id:session.user.id,media_url}).select('id').single();if(error)throw error;$('storyFile').value='';$('storyFileName').textContent='';await loadAll();toast('استوری آنلاین منتشر شد و تا ۲۴ ساعت نمایش داده می‌شود')}catch(e){console.error('publishStory failed',e);toast('خطا در انتشار استوری: '+e.message)}}
-async function toggleFollow(id){if(!signed())return;if(id===session.user.id)return;const yes=following.includes(id);const q=yes?sb.from('follows').delete().eq('follower_id',session.user.id).eq('followed_id',id):sb.from('follows').insert({follower_id:session.user.id,followed_id:id});const {error}=await q;if(error){toast(error.message);return}following=yes?following.filter(x=>x!==id):[...following,id];renderAll();toast(yes?'دنبال‌کردن لغو شد':'کاربر دنبال شد')}
+async function toggleFollow(id){if(!signed())return;if(id===session.user.id)return;const yes=following.includes(id);const q=yes?sb.from('follows').delete().eq('follower_id',session.user.id).eq('following_id',id):sb.from('follows').insert({follower_id:session.user.id,following_id:id});const {error}=await q;if(error){toast(error.message);return}following=yes?following.filter(x=>x!==id):[...following,id];renderAll();toast(yes?'دنبال‌کردن لغو شد':'کاربر دنبال شد')}
 async function toggleLike(id){if(!signed())return;const uid=session.user.id;const {data:existing,error:checkError}=await sb.from('likes').select('post_id').eq('post_id',id).eq('user_id',uid).maybeSingle();if(checkError){toast(checkError.message);return}if(existing){const {error}=await sb.from('likes').delete().eq('post_id',id).eq('user_id',uid);if(error){toast(error.message);return}}else{const {error}=await sb.from('likes').insert({post_id:id,user_id:uid});if(error&&error.code!=='23505'){toast(error.message);return}}await loadAll()}
 async function addComment(id){if(!signed())return;const text=prompt('نظر خود را بنویس:');if(!text?.trim())return;const {error}=await sb.from('comments').insert({post_id:id,user_id:session.user.id,text:text.trim()});if(error){toast(error.message);return}await loadAll();toast('نظر ثبت شد')}
 async function deletePost(id){if(!confirm('این پست حذف شود؟'))return;const {error}=await sb.from('posts').delete().eq('id',id).eq('user_id',session.user.id);if(error){toast(error.message);return}await loadAll();toast('پست حذف شد')}
