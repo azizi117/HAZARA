@@ -20,7 +20,7 @@ function openModal(id){$(id).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
 function signed(){if(!session){showPage('account');toast('برای این کار وارد حساب شو');return false}return true}
 function timeAgo(t){const m=Math.max(1,Math.floor((Date.now()-new Date(t).getTime())/60000));if(m<60)return m+' دقیقه پیش';if(m<1440)return Math.floor(m/60)+' ساعت پیش';return Math.floor(m/1440)+' روز پیش'}
-async function authChanged(s){session=s;if(s){try{await ensureProfile();await loadAll()}catch(e){console.error('HAZARA profile load:',e);me=null;toast('خطای ذخیره پروفایل: '+(e.message||e))}}else{me=null;posts=[];stories=[];following=[];followers=[];likes=[];comments=[];people={};renderAll()}renderAccount()}
+async function authChanged(s){session=s;if(s){try{await ensureProfile();await loadAll()}catch(e){console.error('HAZARA profile load:',e);me=null;toast('خطای ذخیره پروفایل: '+(e.message||e))}}else{me=null;posts=[];stories=[];following=[];followers=[];likes=[];comments=[];people={};renderAll()}renderAccount();if(window.hazaraWalletRefresh)window.hazaraWalletRefresh()}
 async function ensureProfile(){
  const u=session.user;
  let {data,error}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();

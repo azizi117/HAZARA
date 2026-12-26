@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090b10">
 <meta name="description" content="هزاره‌جات؛ شبکه اجتماعی مردم و فرهنگ بامیان">
 <title>هزاره‌جات | HAZARA JAT</title>
-<link rel="stylesheet" href="./styles.css?v=wallet-panel-1">
+<link rel="stylesheet" href="./styles.css?v=wallet-connect-2">
 
 </head>
 <body>
@@ -83,15 +83,15 @@
   </div>
  </div>
  <div class="market-intro panel"><b>بازار مردم هزاره‌جات</b><p class="muted">آگهی‌ها را جست‌وجو کن و کالا و خدمات را پیدا کن.</p></div>
- <div class="panel usdt-wallet-panel">
-  <div class="usdt-wallet-heading"><span class="fx-kicker">USDT PAYMENT</span><h3>کیف پول‌های تتر (USDT)</h3><p class="muted">آدرس‌های دریافت تتر در این بخش نمایش داده می‌شوند.</p></div>
-  <div class="usdt-wallet-list">
-   <div class="usdt-wallet-card"><b>شبکه TRC20</b><span>آدرس کیف پول پس از ارسال اضافه می‌شود</span></div>
-   <div class="usdt-wallet-card"><b>شبکه ERC20</b><span>آدرس کیف پول پس از ارسال اضافه می‌شود</span></div>
-   <div class="usdt-wallet-card"><b>شبکه BEP20</b><span>آدرس کیف پول پس از ارسال اضافه می‌شود</span></div>
+ <section class="panel usdt-wallet-panel" id="hazaraWallet">
+  <div class="usdt-wallet-heading"><span class="fx-kicker">NON-CUSTODIAL WALLET</span><h3>کیف پول اختصاصی تتر</h3><p class="muted">کیف پول شخصی خودت را وصل کن. کلید خصوصی و عبارت بازیابی در اختیار خودت می‌ماند.</p></div>
+  <div class="wallet-connect-grid">
+   <article class="wallet-connect-card"><div class="wallet-network-icon">Ξ</div><div><b>اتریوم / بایننس‌اسمارت‌چین</b><small>یک آدرس مشترک برای ERC20 و BEP20</small></div><button class="btn" id="walletConnectEvm">اتصال کیف پول</button><div class="wallet-address" id="walletEvmAddress">هنوز متصل نشده</div><div class="wallet-copy-row"><button class="btn secondary" id="walletCopyEvm" disabled>کپی آدرس</button><span id="walletEvmStatus">MetaMask یا کیف پول سازگار</span></div></article>
+   <article class="wallet-connect-card"><div class="wallet-network-icon tron">T</div><div><b>شبکه ترون</b><small>آدرس اختصاصی TRC20</small></div><button class="btn" id="walletConnectTron">اتصال TronLink</button><div class="wallet-address" id="walletTronAddress">هنوز متصل نشده</div><div class="wallet-copy-row"><button class="btn secondary" id="walletCopyTron" disabled>کپی آدرس</button><span id="walletTronStatus">نیازمند افزونه یا اپ TronLink</span></div></article>
   </div>
-  <small class="muted">قبل از انتقال تتر، شبکه انتخابی را با آدرس مقصد دقیقاً یکسان بررسی کن.</small>
- </div>
+  <div class="wallet-security-note"><b>امنیت مهم</b><p>عبارت بازیابی یا کلید خصوصی را در هزاره‌جات یا برای هیچ‌کس ارسال نکن. فقط آدرس عمومی کیف پول ذخیره می‌شود. اتصال کیف پول به معنی فعال‌شدن واریز، برداشت یا نمایش موجودی نیست.</p></div>
+  <div id="walletLoginHint" class="wallet-login-hint">برای ذخیره آدرس‌ها در حساب هزاره‌جات، ابتدا وارد حساب کاربری شو.</div>
+ </section>
  <div class="section-title"><h3>آگهی‌ها</h3></div>
  <div class="market-filters"><input id="marketSearch" class="field" placeholder="جست‌وجوی کالا، خدمت یا شهر"><select id="marketFilter" class="field"><option value="">همه دسته‌ها</option><option>عمومی</option><option>موبایل و لوازم</option><option>خانه و زندگی</option><option>موتر و وسایل نقلیه</option><option>پوشاک</option><option>کار و خدمات</option><option>ملک و املاک</option><option>هنر و صنایع دستی</option><option>کتاب و آموزش</option></select></div>
  <div id="marketListings" class="market-grid"><div class="empty">در حال بارگذاری آگهی‌ها...</div></div>
@@ -143,6 +143,7 @@
 <script src="./app-story-final-20261226.js?v=marketplace-23"></script>
 <script src="./marketplace.js?v=marketplace-23"></script>
 <script src="./fx-market.js?v=exchange-pro-1"></script>
+<script src="./wallet.js?v=wallet-connect-2"></script>
 <script src="./fx-candles.js?v=exchange-pro-1"></script>
 <script src="./language.js?v=e3b2696"></script>
 <script src="./car-game.js?v=20261226-real-engine-motion-10"></script>

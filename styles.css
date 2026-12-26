@@ -226,3 +226,20 @@ main{padding-bottom:94px!important}
 .usdt-wallet-heading h3{margin:5px 0}.usdt-wallet-heading p{margin:4px 0 0;font-size:12px}
 .usdt-wallet-list{display:grid;gap:9px}.usdt-wallet-card{display:grid;gap:6px;padding:12px;border:1px solid #315244;border-radius:12px;background:#0d1718}
 .usdt-wallet-card b{color:#69d9b2}.usdt-wallet-card span{font-size:12px;color:#c0cbd2;overflow-wrap:anywhere}
+
+
+/* HAZARA self-custody wallet connection */
+.usdt-wallet-panel{margin-top:18px;padding:18px}
+.wallet-connect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.wallet-connect-card{display:flex;flex-direction:column;gap:10px;padding:15px;border:1px solid var(--line,#293241);border-radius:16px;background:rgba(255,255,255,.025);min-width:0}
+.wallet-connect-card>div:nth-child(2){display:flex;flex-direction:column;gap:4px}
+.wallet-connect-card small,.wallet-copy-row span{color:var(--muted,#9ba7b7);font-size:12px}
+.wallet-network-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#627eea;color:#fff;font-size:23px;font-weight:800}
+.wallet-network-icon.tron{background:#e84142}
+.wallet-address{padding:11px;background:rgba(0,0,0,.2);border-radius:9px;font:12px/1.6 monospace;direction:ltr;text-align:left;overflow-wrap:anywhere;min-height:42px}
+.wallet-copy-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wallet-copy-row .btn{padding:8px 12px}
+.wallet-security-note{padding:12px 14px;border:1px solid rgba(238,180,67,.35);border-radius:12px;background:rgba(238,180,67,.07);font-size:13px}
+.wallet-security-note p{margin:6px 0 0;color:var(--muted,#aab2bf);line-height:1.8}
+.wallet-login-hint{margin-top:12px;color:var(--muted,#aab2bf);font-size:12px}
+@media(max-width:650px){.wallet-connect-grid{grid-template-columns:1fr}.wallet-connect-card{padding:13px}}
