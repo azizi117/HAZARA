@@ -51,7 +51,7 @@
 </section>
 <section class="page" id="page-wordgame">
  <div class="section-title"><h2>بازی کلمه</h2><span class="badge">امتیاز: <b id="wordScore">۰</b></span></div>
- <div class="panel"><h3>🏎️ مسابقه لامبورگینی</h3><p class="muted">فرمان را با انگشت به چپ و راست بچرخان و از خودروها دوری کن. صدای موتور و تصادف فعال است.</p><canvas id="carCanvas" width="360" height="520" aria-label="بازی ماشین" class="car-canvas"></canvas><div class="car-hud"><span>امتیاز: <b id="carScore">۰</b></span><span id="carStatus">برای شروع آماده‌ای؟</span></div><div class="car-controls"><div class="steering-wheel" id="carWheel" role="slider" aria-label="فرمان ماشین" tabindex="0"><span class="wheel-spoke"></span><span class="wheel-hub">✦</span></div><button class="btn" id="carStart">شروع بازی</button></div></div><div class="panel"><h3>بازی کلمه</h3><p class="muted">حروف را به ترتیب انتخاب کن تا واژه درست ساخته شود.</p><div class="word-result" id="wordResult"></div><div class="wordbox" id="wordLetters"></div><button class="btn" id="newWord" style="width:100%">مرحله بعد / شروع دوباره</button></div>
+ <div class="panel"><h3>🏎️ مسابقه لامبورگینی</h3><p class="muted">فرمان را با انگشت به چپ و راست بچرخان و از خودروها دوری کن. صدای موتور و تصادف فعال است.</p><canvas id="carCanvas" width="360" height="520" aria-label="بازی ماشین" class="car-canvas"></canvas><div class="car-hud"><span>امتیاز: <b id="carScore">۰</b></span><span>سکه: 🪙 <b id="carCoins">۰</b></span><span id="carStatus">برای شروع آماده‌ای؟</span></div><div class="car-controls"><button class="btn secondary" id="carLeft">⬅ چپ</button><div class="steering-wheel" id="carWheel" role="slider" aria-label="فرمان ماشین" tabindex="0"><span class="wheel-spoke"></span><span class="wheel-hub">✦</span></div><button class="btn" id="carStart">شروع بازی</button><button class="btn secondary" id="carRight">راست ➡</button></div></div><div class="panel"><h3>بازی کلمه</h3><p class="muted">حروف را به ترتیب انتخاب کن تا واژه درست ساخته شود.</p><div class="word-result" id="wordResult"></div><div class="wordbox" id="wordLetters"></div><button class="btn" id="newWord" style="width:100%">مرحله بعد / شروع دوباره</button></div>
 </section>
 <section class="page" id="page-account">
  <div class="section-title"><h2>حساب کاربری</h2></div><div class="auth-card">
@@ -83,6 +83,6 @@
 <script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>')}</script>
 <script src="./app-story-final-20261226.js?v=personal-avatar-20261226"></script>
 <script src="./language.js?v=e3b2696"></script>
-<script src="./car-game.js?v=1"></script>
+<script src="./car-game.js?v=3"></script>
 </body>
 </html>

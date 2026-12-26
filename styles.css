@@ -48,3 +48,5 @@
 .steering-wheel:after{width:9px;height:52px;top:30px;left:37px}
 .wheel-hub{z-index:1;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f4d58d,#a66c20);color:#241707;font-size:15px;border:2px solid #fff0b5}
 .car-controls #carStart{min-width:130px;min-height:48px}
+
+.car-controls{gap:7px;flex-wrap:nowrap}.car-controls #carLeft,.car-controls #carRight{flex:0 0 64px;min-width:0;padding:10px 3px;font-size:12px}.car-controls .steering-wheel{flex:0 0 82px;width:82px;height:82px;border-width:9px}.car-hud{flex-wrap:wrap;align-items:center}.car-hud span{font-size:12px}
