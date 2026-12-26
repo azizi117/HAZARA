@@ -126,7 +126,8 @@ sb.auth.getSession().then(({data,error})=>{
 sb.auth.onAuthStateChange((_event,session)=>{
  cloudUser=session?.user||null;
  updateCloudStatus();
- if(cloudUser){syncCloud()}
+ if(cloudUser){syncCloud();refreshLudoAfterAuth()}
+ else if($('ludo')?.classList.contains('active'))ludoRefresh()
 });
 </script>
 </body></html>
