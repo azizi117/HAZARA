@@ -4,7 +4,7 @@
  if(!$('fxDemoTrading'))return;
  const KEY='hazara_demo_account_v1';
  const ids={BTC:'bitcoin',ETH:'ethereum',TON:'the-open-network',TRX:'tron',DOGE:'dogecoin',USDT:'tether',GOLD:'pax-gold',SILVER:'kinesis-silver'};
- let fx={},coins={},account=load();
+ let fx={},coins={},binance={},account=load();
  function load(){
   try{
    const x=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -27,7 +27,7 @@
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function price(code){
   if(code==='USDT')return 1;
-  if(ids[code])return Number(coins[ids[code]]?.usd)||0;
+  if(ids[code])return Number(coins[ids[code]]?.usd)||Number(binance[code])||0;
   if(!fx.USD)return 0;const a=code.slice(0,3),b=code.slice(3,6),aUsd=a==='USD'?1:(fx[a]?1/fx[a]:0),bUsd=b==='USD'?1:(fx[b]?1/fx[b]:0);return aUsd&&bUsd?aUsd/bUsd:0;
  }
  function pnl(t,px){return (px-t.entry)*t.remaining}
@@ -60,7 +60,7 @@
  function updateQuote(){const code=$('fxDemoAsset').value,px=price(code),amount=Number($('fxDemoAmount').value)||0;$('fxDemoPrice').textContent=px?n(px,px<1?7:5)+' USDT':'قیمت در دسترس نیست';$('fxDemoUnits').textContent=px&&amount?'مقدار تقریبی: '+n(amount/px,6)+' '+code:'—'}
  function trade(action){
   const asset=$('fxDemoAsset').value,px=price(asset),usdt=Number($('fxDemoAmount').value);
-  if(!px||!Number.isFinite(usdt)||usdt<=0){alert('قیمت یا مبلغ معتبر نیست.');return}
+  if(!px||!Number.isFinite(usdt)||usdt<=0){alert('قیمت این دارایی هنوز دریافت نشده است. دکمه تازه‌سازی بازار را بزن و دوباره امتحان کن.');return}
   if(action==='buy'){
    if(usdt>account.cash+1e-8){alert('موجودی تتر کافی نیست.');return}
    const qty=usdt/px,p=account.positions[asset]||{qty:0,avg:0};
@@ -77,6 +77,11 @@
  }
  async function refresh(){
   try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,the-open-network,tron,dogecoin,tether,pax-gold,kinesis-silver&vs_currencies=usd',{cache:'no-store'});if(r.ok)coins=await r.json()}catch(_){}
+  const symbols={BTC:'BTCUSDT',ETH:'ETHUSDT',TON:'TONUSDT',TRX:'TRXUSDT',DOGE:'DOGEUSDT',GOLD:'PAXGUSDT'};
+  await Promise.all(Object.entries(symbols).map(async([asset,symbol])=>{
+   if(Number(coins[ids[asset]]?.usd)>0)return;
+   try{const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol='+symbol,{cache:'no-store'});if(r.ok){const d=await r.json();if(Number(d.price)>0)binance[asset]=Number(d.price)}}catch(_){}
+  }));
   try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});if(r.ok){const d=await r.json();if(d.result==='success')fx=d.rates||{}}}catch(_){}
   render();
  }
