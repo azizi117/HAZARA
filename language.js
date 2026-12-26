@@ -20,8 +20,7 @@ function translateText(node){
  const base=original.get(node).trim();
  if(!base)return;
  const d=dictionaries[lang]||{};
- if(d[base]){node.nodeValue=raw.replace(base,d[base]);return}
- node.nodeValue=raw;
+ const source=original.get(node);const next=d[base]?source.replace(base,d[base]):source;if(node.nodeValue!==next)node.nodeValue=next;
 }
 function apply(){
  lang=document.getElementById('languageSelect')?.value||'fa';
