@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'package.json'
       - 'capacitor.config.json'
+      - 'scripts/generate_android_icons.py'
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 
@@ -40,6 +41,10 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Generate Bamyan Digital app icons
+        run: |
+          python -m pip install --quiet pillow
+          python scripts/generate_android_icons.py
       - name: Sync Android project
         run: npx cap sync android
 
