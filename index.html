@@ -41,7 +41,7 @@
 <div class="modal" id="postModal"><div class="modalbox"><div class="modalhead"><h3>انتشار پست جدید</h3><button onclick="closeModal('postModal')">×</button></div><textarea class="field" id="postText" placeholder="چه چیزی در ذهنته؟"></textarea><label class="filelabel">انتخاب عکس یا ویدئو<input id="postFile" type="file" accept="image/*,video/*"></label><button class="btn" onclick="publishPost()">انتشار در هزاره‌جات</button></div></div>
 <div class="modal" id="storyModal"><div class="modalbox"><div class="modalhead"><h3>استوری جدید</h3><button onclick="closeModal('storyModal')">×</button></div><label class="filelabel">انتخاب عکس یا ویدئو<input id="storyFile" type="file" accept="image/*,video/*"></label><button class="btn" onclick="publishStory()">انتشار استوری</button></div></div>
 
-<div class="modal" id="followersModal"><div class="modalbox"><div class="modalhead"><h3>دنبال‌کننده‌های هزاره‌جات</h3><button onclick="closeModal('followersModal')">×</button></div><div class="demo-note">عدد ۲ میلیون برای نمایش در پروفایل تنظیم شده است؛ ۱۰۰ پروفایل این فهرست نمونه‌اند و حساب واقعی یا دنبال‌کننده ثبت‌شده نیستند.</div><div id="followersList"></div></div></div>
+<div class="modal" id="followersModal"><div class="modalbox"><div class="modalhead"><h3>دنبال‌کننده‌های هزاره‌جات</h3><button onclick="closeModal('followersModal')">×</button></div><div id="followersList"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
