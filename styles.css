@@ -36,3 +36,6 @@
 .language-select{max-width:112px;height:38px;padding:0 7px;border-radius:11px;border:1px solid #d9b76c88;background:#151c28;color:#f7e2b4;font-size:12px;font-weight:800;outline:none}.top-actions{align-items:center}
 
 
+
+/* Car racing game */
+.car-canvas{display:block;width:100%;max-width:420px;height:auto;margin:12px auto 0;border:1px solid var(--line);border-radius:16px;background:#17251d;touch-action:pan-y}.car-hud{display:flex;justify-content:space-between;gap:8px;max-width:420px;margin:8px auto;color:var(--gold);font-size:13px}.car-controls{display:flex;gap:8px;max-width:420px;margin:12px auto 0}.car-controls button{flex:1;min-width:0;padding:10px 4px}.car-controls button:active{transform:scale(.96)}
