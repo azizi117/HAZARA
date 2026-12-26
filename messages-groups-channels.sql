@@ -29,8 +29,10 @@ grant select,insert,update on public.chat_groups to authenticated;
 grant select,insert,delete on public.chat_group_members to authenticated;
 grant select,insert on public.chat_group_messages to authenticated;
 drop policy if exists "chat groups member read" on public.chat_groups;
-create policy "chat groups member read" on public.chat_groups for select to authenticated using (
- exists(select 1 from public.chat_group_members m where m.group_id=id and m.user_id=auth.uid())
+drop policy if exists "chat groups owner or member read" on public.chat_groups;
+create policy "chat groups owner or member read" on public.chat_groups for select to authenticated using (
+ owner_id=auth.uid()
+ or exists(select 1 from public.chat_group_members m where m.group_id=id and m.user_id=auth.uid())
 );
 drop policy if exists "chat groups owner create" on public.chat_groups;
 create policy "chat groups owner create" on public.chat_groups for insert to authenticated with check (auth.uid()=owner_id);
