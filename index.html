@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090b10">
 <meta name="description" content="هزاره‌جات؛ شبکه اجتماعی مردم و فرهنگ بامیان">
 <title>هزاره‌جات | HAZARA JAT</title>
-<link rel="stylesheet" href="./styles.css?v=instagram-real-ui-22">
+<link rel="stylesheet" href="./styles.css?v=marketplace-23">
 
 </head>
 <body>
@@ -39,6 +39,25 @@
  <div class="section-title" style="margin-top:22px"><h2>کشف کاربران</h2></div>
  <div class="searchrow"><input class="field" id="searchInput" placeholder="نام یا نام کاربری..."><button class="btn" id="searchBtn">جست‌وجو</button></div>
  <div id="searchResults" class="panel" style="margin-top:12px"></div>
+</section>
+<section class="page" id="page-market">
+ <div class="section-title"><h2>بازار هزاره‌جات</h2><span class="badge">خرید و فروش</span></div>
+ <div class="market-intro panel"><b>بازار مردم هزاره‌جات</b><p class="muted">آگهی بگذار، کالا و خدمات را پیدا کن و مستقیم با فروشنده گفتگو کن.</p></div>
+ <div class="panel market-create">
+  <h3>＋ ثبت آگهی تازه</h3>
+  <input id="marketTitle" class="field" maxlength="90" placeholder="نام کالا یا خدمت">
+  <div class="grid2"><select id="marketCategory" class="field"><option value="عمومی">عمومی</option><option value="موبایل و لوازم">موبایل و لوازم</option><option value="خانه و زندگی">خانه و زندگی</option><option value="موتر و وسایل نقلیه">موتر و وسایل نقلیه</option><option value="پوشاک">پوشاک</option><option value="کار و خدمات">کار و خدمات</option><option value="ملک و املاک">ملک و املاک</option><option value="هنر و صنایع دستی">هنر و صنایع دستی</option><option value="کتاب و آموزش">کتاب و آموزش</option></select><select id="marketCondition" class="field"><option value="نو">نو</option><option value="در حد نو">در حد نو</option><option value="دست دوم">دست دوم</option><option value="خدمات">خدمات</option></select></div>
+  <div class="grid2"><input id="marketPrice" class="field" type="number" min="0" step="any" placeholder="قیمت"><select id="marketCurrency" class="field"><option value="AFN">افغانی AFN</option><option value="EUR">یورو EUR</option><option value="USD">دالر USD</option><option value="IRR">تومان/ریال IRR</option></select></div>
+  <input id="marketCity" class="field" maxlength="80" placeholder="شهر یا منطقه">
+  <input id="marketContact" class="field" maxlength="100" placeholder="راه تماس دلخواه (اختیاری)">
+  <textarea id="marketDescription" class="field" rows="3" maxlength="1500" placeholder="توضیحات کالا یا خدمت"></textarea>
+  <label class="btn secondary" for="marketImage">انتخاب عکس آگهی</label><input id="marketImage" type="file" accept="image/jpeg,image/png,image/webp" hidden><small id="marketImageName" class="muted"></small>
+  <button id="marketPublish" class="btn" style="width:100%;margin-top:12px">انتشار آگهی</button>
+  <small class="muted">برای ثبت آگهی باید وارد حساب شوی. معامله و پرداخت را مستقیم و با احتیاط انجام بده.</small>
+ </div>
+ <div class="section-title"><h3>آگهی‌ها</h3></div>
+ <div class="market-filters"><input id="marketSearch" class="field" placeholder="جست‌وجوی کالا، خدمت یا شهر"><select id="marketFilter" class="field"><option value="">همه دسته‌ها</option><option>عمومی</option><option>موبایل و لوازم</option><option>خانه و زندگی</option><option>موتر و وسایل نقلیه</option><option>پوشاک</option><option>کار و خدمات</option><option>ملک و املاک</option><option>هنر و صنایع دستی</option><option>کتاب و آموزش</option></select></div>
+ <div id="marketListings" class="market-grid"><div class="empty">در حال بارگذاری آگهی‌ها...</div></div>
 </section>
 <section class="page" id="page-messages">
  <div class="section-title"><h2>پیام‌ها</h2></div>
@@ -76,6 +95,7 @@
  <button class="navitem" data-action="nav" data-page="messages"><span>✉</span><span>پیام</span></button>
  <button class="navitem" data-action="nav" data-page="earn"><span>◈</span><span>درآمد</span></button>
  <button class="navitem" data-action="nav" data-page="profile"><span>☻</span><span>پروفایل</span></button>
+ <button class="navitem" data-action="nav" data-page="market"><span>▣</span><span>بازار</span></button>
 </nav></div>
 </div>
 <div class="modal" id="storyModal"><div class="sheet"><button class="close" data-action="close-story-modal">×</button><h3>افزودن استوری</h3><label class="btn secondary" for="storyFile">انتخاب عکس یا ویدئو</label><input id="storyFile" type="file" accept="image/*,video/*" hidden><small id="storyFileName" class="muted"></small><button class="btn" id="publishStory" style="width:100%;margin-top:14px">انتشار استوری</button></div></div>
@@ -83,8 +103,8 @@
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>')}</script>
-<script src="./app-story-final-20261226.js?v=instagram-real-ui-22"></script>
-<script src="./language.js?v=e3b2696"></script>
+<script src="./app-story-final-20261226.js?v=marketplace-23"></script>
+<script src="./marketplace.js?v=marketplace-23"></script>\n<script src="./language.js?v=e3b2696"></script>
 <script src="./car-game.js?v=20261226-real-engine-motion-10"></script>
 </body>
 </html>

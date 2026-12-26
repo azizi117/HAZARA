@@ -138,3 +138,29 @@ main{padding-bottom:94px!important}
 .field{background:#171c26!important;border:1px solid #303846!important;color:#f4f5f7!important}
 .btn{border-radius:11px!important}
 @media(min-width:650px){.post-media{aspect-ratio:1/1!important;max-height:650px!important}.stories{padding-left:18px!important}.page{padding-left:0!important;padding-right:0!important}}
+
+
+/* HAZARA Marketplace */
+#page-market{padding-bottom:30px}
+.market-intro{background:linear-gradient(130deg,#252016,#121923)!important;border:1px solid #6c552d!important}
+.market-intro b{font-size:17px;color:#f0d18a}
+.market-intro p{margin:7px 0 0}
+.market-create{display:grid;gap:10px}
+.market-create h3{margin:0 0 4px}
+.market-create .field,.market-filters .field{width:100%;min-width:0;box-sizing:border-box}
+.market-create textarea{resize:vertical}
+.market-filters{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:0 12px 12px}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px 24px}
+.market-card{overflow:hidden;background:#111720;border:1px solid #29313d;border-radius:14px;min-width:0}
+.market-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#090c12;display:block}
+.market-no-image{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(145deg,#27251f,#151c27);font-size:38px;color:#d9ad55}
+.market-card-body{padding:10px}
+.market-card h4{font-size:13px;line-height:1.6;margin:0 0 5px;color:#f5f6f8}
+.market-price{font-weight:900;color:#f0cb78;font-size:14px}
+.market-meta{font-size:10px;color:#9da8b7;line-height:1.8;margin:4px 0}
+.market-desc{font-size:11px;color:#d0d5de;line-height:1.7;overflow-wrap:anywhere}
+.market-owner{font-size:10px;color:#b9c1cd;margin-top:8px}
+.market-actions{display:flex;gap:6px;margin-top:9px}
+.market-actions button{flex:1;min-width:0;padding:7px 5px!important;font-size:10px!important}
+.market-sold{font-size:10px;color:#ffb5a9;border:1px solid #874b42;padding:3px 6px;border-radius:20px}
+@media(min-width:650px){.market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
