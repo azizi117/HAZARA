@@ -174,7 +174,8 @@ async function loadMessages(){
  const ids=[...new Set([...following,...followers,...data.map(m=>m.sender_id===session.user.id?m.recipient_id:m.sender_id)])];
  let pp={};
  if(ids.length){const q=await sb.from('profiles').select('id,name,handle,avatar_url').in('id',ids);if(q.error){$('messageList').textContent=q.error.message;return}(q.data||[]).forEach(p=>{pp[p.id]=p;people[p.id]=p})}
- const followed=following.map(id=>pp[id]).filter(Boolean);\n const followerPeople=followers.filter(id=>!following.includes(id)).map(id=>pp[id]).filter(Boolean);
+ const followed=following.map(id=>pp[id]).filter(Boolean);
+ const followerPeople=followers.filter(id=>!following.includes(id)).map(id=>pp[id]).filter(Boolean);
  ensureIncomingCallChannels(following);
  $('followedChats').innerHTML=
   '<div class="chat-space-actions"><button class="btn" data-action="create-space" data-kind="group">＋ ساخت گروه</button><button class="btn secondary" data-action="create-space" data-kind="channel">＋ ساخت کانال</button></div>'+
