@@ -55,3 +55,5 @@
 .followed-chats{display:grid;gap:7px}.chat-person{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff18;border-radius:13px;background:#172233;color:inherit;text-align:right}.chat-person.selected{border-color:#d9ad55;background:#2a251b}.chat-person>span:nth-child(2){flex:1;display:grid;text-align:right}.chat-person small{color:#aab4c2}.chat-actions{display:flex;align-items:center;gap:10px;color:#e8c477;font-size:12px}.call-mini{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#235d42;color:white;font-size:18px}.chat-head{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #ffffff18}.message{overflow-wrap:anywhere}
 
 .chat-space-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chat-space-actions .btn{flex:1;min-width:120px}
+
+.follow-stat{border:0;cursor:pointer;color:inherit;font:inherit}.follow-stat span{display:block}.follow-stat:active{transform:scale(.98)}
