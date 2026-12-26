@@ -30,3 +30,5 @@
 .navitem.active span:first-child{background:radial-gradient(circle at 30% 20%,#fff9dc,#ffe6a0 25%,#e6b957 60%,#a66c20)!important;box-shadow:inset 0 2px 4px #fff,0 0 0 2px #e4bd68,0 4px 12px #d6a44788!important}
 .navitem:active{transform:scale(.94)!important}
 @media(max-width:390px){.navinner{gap:2px!important}.navitem{min-height:56px!important;font-size:9px!important}.navitem span:first-child{width:30px!important;height:30px!important;font-size:19px!important}}
+
+.avatar-placeholder{display:grid;place-items:center;background:linear-gradient(145deg,#27384b,#111a27);color:#f0d18e;font-size:22px;font-weight:900;border:1px solid #d9b76c66;flex:none}.story-ring .avatar-placeholder{width:100%;height:100%;border:2px solid #111722;font-size:20px}
