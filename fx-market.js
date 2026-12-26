@@ -66,6 +66,26 @@
    ws.onerror=()=>{try{ws.close()}catch(_){}};
   }catch(e){console.warn('Live stream unavailable',e)}
  }
+ async function loadBinancePrices(){
+  const symbols=['BTCUSDT','ETHUSDT','TONUSDT','TRXUSDT','DOGEUSDT','PAXGUSDT'];
+  const url='https://api.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(symbols));
+  try{
+   let r=await fetch(url,{cache:'no-store'});
+   if(!r.ok)r=await fetch('https://api1.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(symbols)),{cache:'no-store'});
+   if(!r.ok)throw new Error('Binance price endpoint unavailable');
+   const rows=await r.json();
+   const ids={BTCUSDT:'bitcoin',ETHUSDT:'ethereum',TONUSDT:'the-open-network',TRXUSDT:'tron',DOGEUSDT:'dogecoin',PAXGUSDT:'pax-gold'};
+   for(const row of rows){
+    const id=ids[row.symbol],price=Number(row.price);
+    if(!id||!Number.isFinite(price)||price<=0)continue;
+    if(!cryptoRates[id])cryptoRates[id]={};
+    cryptoRates[id].usd=price;
+   }
+   if(!cryptoRates.tether)cryptoRates.tether={};
+   cryptoRates.tether.usd=1;
+   renderRates();
+  }catch(e){console.warn('Binance REST prices:',e)}
+ }
  async function refreshUser(){try{const {data}=await sb.auth.getSession();currentUser=data.session?.user||null}catch(_){currentUser=null}}
  function renderOrders(){
   const root=$('fxOrders');if(!root)return;
@@ -113,7 +133,7 @@
  $('fxOrderAsset')?.addEventListener('change',renderOrders);$('fxOrderSide')?.addEventListener('change',renderOrders);
  document.querySelectorAll('[data-page="market"]').forEach(b=>b.addEventListener('click',()=>{loadRates();refreshUser().then(loadOrders)}));
  sb.auth.onAuthStateChange((_e,s)=>{currentUser=s?.user||null;if($('page-market')?.classList.contains('active'))loadOrders()});
- loadRates();loadCryptoFallback();connectCryptoStream();refreshUser().then(loadOrders);
+ loadRates();loadCryptoFallback();loadBinancePrices();connectCryptoStream();refreshUser().then(loadOrders);
  setInterval(loadRates,300000);
- cryptoPoll=setInterval(loadCryptoFallback,30000);
+ cryptoPoll=setInterval(loadCryptoFallback,60000);\n setInterval(loadBinancePrices,15000);
 })();
