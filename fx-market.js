@@ -34,6 +34,15 @@
  }
  function selectMarketAsset(code){
   const asset=$('fxAsset'),chart=$('fxChartAsset');
+  const forexPairs=['EURUSD','GBPUSD','USDJPY','USDCHF','USDCAD','AUDUSD','NZDUSD','EURGBP','EURJPY','GBPJPY','USDCNH','USDTRY'];
+  if(forexPairs.includes(code)){
+   if(asset&&[...asset.options].some(o=>o.value===code))asset.value=code;
+   if(chart&&[...chart.options].some(o=>o.value===code)&&chart.value!==code){chart.value=code;chart.dispatchEvent(new Event('change'))}
+   const quote=code.slice(-3);if($('fxQuote')&&[...$('fxQuote').options].some(o=>o.value===quote))$('fxQuote').value=quote;
+   if($('fxPrice'))$('fxPrice').value='';
+   $('fxOrderAsset')&&($('fxOrderAsset').value=code);
+   $('fxAmount')?.focus();return;
+  }
   if(asset&&[...asset.options].some(o=>o.value===code))asset.value=code;
   if(chart&&[...chart.options].some(o=>o.value===code)){chart.value=code;chart.dispatchEvent(new Event('change'))}
   const quote=$('fxQuote')?.value||'IRR';

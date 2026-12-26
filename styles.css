@@ -243,3 +243,17 @@ main{padding-bottom:94px!important}
 .wallet-security-note p{margin:6px 0 0;color:var(--muted,#aab2bf);line-height:1.8}
 .wallet-login-hint{margin-top:12px;color:var(--muted,#aab2bf);font-size:12px}
 @media(max-width:650px){.wallet-connect-grid{grid-template-columns:1fr}.wallet-connect-card{padding:13px}}
+
+/* Forex-first exchange layout */
+.fx-exchange{display:flex;flex-direction:column;gap:12px}
+.fx-exchange-top{order:0}.fx-ticker-strip{order:1}.fx-exchange .fx-chart{order:2}
+.fx-exchange .usdt-wallet-panel{order:3;margin:0}
+.fx-exchange .fx-terminal{order:4}
+.fx-exchange .fx-trade-layout{order:5}
+.fx-exchange .fx-rates{grid-template-columns:repeat(2,minmax(0,1fr));max-height:560px}
+.fx-exchange .fx-rate{min-height:66px}
+.fx-chart-controls{grid-template-columns:1fr 1fr}
+.fx-chart-controls select:first-child{grid-column:1/-1}
+.fx-order-panel h3:after{content:' · فارکس و دارایی‌ها';color:#62d8b0;font-size:11px}
+@media(min-width:760px){.fx-exchange .fx-rates{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.fx-exchange .fx-rates{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-exchange .fx-chart-canvas-wrap{height:390px}}
