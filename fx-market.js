@@ -22,14 +22,29 @@
  function renderRates(){
   const root=$('fxRates');if(!root)return;
   const q=($('fxSearch')?.value||'').trim().toUpperCase();
-  const fiat=currencies.filter(c=>rates[c]&&(!q||c.includes(q)||String(names[c]||'').includes(q))).map(c=>'<div class="fx-rate"><b>'+c+'<br><small>'+esc(names[c]||c)+'</small></b><span>'+fmt(rates[c],c==='IRR'?0:4)+'</span></div>').join('');
-  const usdIrr=Number(rates.IRR)||0;
   const coins=[['BTC','بیت‌کوین','bitcoin'],['ETH','اتریوم','ethereum'],['TON','تون','the-open-network'],['TRX','ترون','tron'],['DOGE','دوج‌کوین','dogecoin'],['USDT','تتر','tether'],['GOLD','طلا (توکن با پشتوانه طلا)','pax-gold'],['SILVER','نقره (توکن با پشتوانه نقره)','kinesis-silver']];
-  const crypto=coins.filter(x=>cryptoRates[x[2]]?.usd&&(!q||x[0].includes(q)||x[1].includes(q))).map(x=>{
-   const usd=Number(cryptoRates[x[2]].usd),irr=usd*usdIrr;
-   return '<div class="fx-rate fx-crypto-rate"><b>'+x[0]+'<br><small>'+x[1]+'</small></b><span><strong>$'+fmt(usd,2)+'</strong><small class="fx-irr-price">'+fmt(irr,0)+' ریال</small></span></div>';
+  const crypto=coins.filter(x=>cryptoRates[x[2]]?.usd&&(!q||x[0].includes(q)||x[1].toUpperCase().includes(q))).map(x=>{
+   const usd=Number(cryptoRates[x[2]].usd),irr=usd*(Number(rates.IRR)||0);
+   return '<button type="button" class="fx-rate fx-crypto-rate" data-fx-pick="'+x[0]+'"><b>'+x[0]+'<small>'+x[1]+'</small></b><span><strong>$'+fmt(usd,2)+'</strong><small class="fx-irr-price">'+fmt(irr,0)+' ریال</small></span><i>انتخاب</i></button>';
   }).join('');
-  root.innerHTML='<div class="fx-market-subtitle">رمزارزها · قیمت زنده</div>'+(crypto||'<div class="empty">قیمت رمزارزها در حال اتصال است…</div>')+'<div class="fx-market-subtitle">ارزهای رسمی · ارزش هر واحد در برابر ۱ دالر آمریکا</div>'+(fiat||'<div class="empty">ارزی پیدا نشد.</div>');
+  const fiat=currencies.filter(c=>rates[c]&&(!q||c.includes(q)||String(names[c]||'').toUpperCase().includes(q))).map(c=>
+   '<button type="button" class="fx-rate" data-fx-pick="'+c+'"><b>'+c+'<small>'+esc(names[c]||c)+'</small></b><span>'+fmt(rates[c],c==='IRR'?0:4)+' / USD</span><i>انتخاب</i></button>'
+  ).join('');
+  root.innerHTML='<div class="fx-market-subtitle">رمزارزها و فلزات دیجیتال</div>'+(crypto||'<div class="empty">قیمت رمزارزها در حال اتصال است…</div>')+'<div class="fx-market-subtitle">ارزهای رسمی جهان · ارزش هر واحد در برابر دالر</div>'+(fiat||'<div class="empty">ارزی پیدا نشد.</div>');
+ }
+ function selectMarketAsset(code){
+  const asset=$('fxAsset'),chart=$('fxChartAsset');
+  if(asset&&[...asset.options].some(o=>o.value===code))asset.value=code;
+  if(chart&&[...chart.options].some(o=>o.value===code)){chart.value=code;chart.dispatchEvent(new Event('change'))}
+  const quote=$('fxQuote')?.value||'IRR';
+  const usdIrr=Number(rates.IRR)||0;
+  const ids={BTC:'bitcoin',ETH:'ethereum',TON:'the-open-network',TRX:'tron',DOGE:'dogecoin',USDT:'tether',GOLD:'pax-gold',SILVER:'kinesis-silver'};
+  let usd=ids[code]?Number(cryptoRates[ids[code]]?.usd):(['USD'].includes(code)?1:(Number(rates[code])?1/Number(rates[code]):0));
+  if(code==='USDT')usd=1;
+  const price=quote==='IRR'?usd*usdIrr:usd;
+  if(price>0&&$('fxPrice'))$('fxPrice').value=Number(price.toPrecision(8));
+  $('fxOrderAsset')&&($('fxOrderAsset').value=code);
+  $('fxAmount')?.focus();
  }
  async function loadCryptoFallback(){
   try{
@@ -116,6 +131,7 @@
   finally{btn.disabled=false;btn.textContent='ثبت پیشنهاد در دفتر سفارش'}
  }
  document.addEventListener('click',async e=>{
+  const pick=e.target.closest('[data-fx-pick]');if(pick){selectMarketAsset(pick.dataset.fxPick);return}
   if(e.target.closest('#fxRefresh')){loadRates();loadCryptoFallback()}
   if(e.target.closest('#fxOrdersRefresh'))loadOrders();
   const b=e.target.closest('[data-fx-action]');if(!b)return;
@@ -129,6 +145,8 @@
   }
  });
  $('fxSearch')?.addEventListener('input',renderRates);
+ $('fxQuote')?.addEventListener('change',()=>selectMarketAsset($('fxAsset')?.value||'BTC'));
+ $('fxAsset')?.addEventListener('change',()=>selectMarketAsset($('fxAsset').value));
  $('fxSubmit')?.addEventListener('click',submitOrder);
  $('fxOrderAsset')?.addEventListener('change',renderOrders);$('fxOrderSide')?.addEventListener('change',renderOrders);
  document.querySelectorAll('[data-page="market"]').forEach(b=>b.addEventListener('click',()=>{loadRates();refreshUser().then(loadOrders)}));
