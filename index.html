@@ -63,7 +63,11 @@
    <div class="fx-chart-canvas-wrap"><iframe id="fxTradingViewFrame" title="نمودار کندلی بازار" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
    <div class="fx-chart-legend"><span><i class="up"></i> صعودی</span><span><i class="down"></i> نزولی</span><small>منبع نمودار: TradingView</small></div>
   </section>
-<section class="fx-demo panel" id="fxDemoTrading">
+<div class="fx-account-switch panel" role="group" aria-label="انتخاب نوع حساب">
+  <button type="button" class="fx-account-tab active" id="fxDemoTab" aria-pressed="true">حساب آزمایشی</button>
+  <button type="button" class="fx-account-tab" id="fxRealTab" aria-pressed="false">حساب واقعی</button>
+ </div>
+ <section class="fx-demo panel" id="fxDemoTrading">
   <div class="fx-demo-head"><div><span class="fx-kicker">PAPER TRADING</span><h3>معامله دمو</h3><small>معامله آزمایشی با قیمت‌های مرجع بازار</small></div><span class="fx-demo-pill">حساب آزمایشی</span></div>
   <div class="fx-demo-balance"><div><small>سرمایه مجازی باقی‌مانده</small><strong id="fxDemoCash">$1,000.00</strong></div><div><small>ارزش کل حساب</small><strong id="fxDemoEquity">$1,000.00</strong></div><div><small>سود و زیان کل</small><strong id="fxDemoPnl">$0.00</strong></div></div>
   <div class="fx-demo-form">
@@ -75,6 +79,19 @@
   </div>
   <div class="fx-demo-lower"><section><h4>دارایی‌های حساب دمو</h4><div id="fxDemoPositions" class="fx-demo-list">هنوز دارایی‌ای نخریده‌ای.</div></section><section><h4>تاریخچه معاملات</h4><div id="fxDemoHistory" class="fx-demo-list">هنوز معامله‌ای انجام نشده.</div></section></div>
   <button class="btn secondary fx-demo-reset" id="fxDemoReset">بازنشانی حساب به ۱۰۰۰ دلار</button>
+ </section>
+ <section class="fx-real-account panel" id="fxRealAccount" hidden>
+  <div class="fx-demo-head"><div><span class="fx-kicker">LIVE ACCOUNT</span><h3>حساب واقعی</h3><small>اتصال به حساب صرافی برای مشاهده موجودی و سفارش واقعی</small></div><span class="fx-real-pill">هنوز متصل نیست</span></div>
+  <div class="fx-real-status"><strong>حساب صرافی هنوز وصل نشده است</strong><p>برای جلوگیری از سرقت دارایی، کلید API و رمز صرافی نباید در این صفحه یا مرورگر ذخیره شود. اتصال واقعی باید از طریق سرور امن انجام شود.</p></div>
+  <label class="fx-real-select-label">صرافی موردنظر
+   <select id="fxRealExchange" class="field">
+    <option value="binance">Binance</option>
+    <option value="kraken">Kraken</option>
+    <option value="coinbase">Coinbase</option>
+   </select>
+  </label>
+  <div class="fx-real-actions"><button type="button" class="btn" id="fxRealConnectInfo">راه‌اندازی اتصال امن</button></div>
+  <div class="wallet-security-note"><b>وضعیت فعلی</b><p>فعلاً هیچ سفارش واقعی ارسال نمی‌شود و هیچ پولی جابه‌جا نمی‌شود. پس از آماده‌شدن سرور امن و اتصال رسمی صرافی، موجودی و معاملات واقعی در این بخش فعال خواهند شد.</p></div>
  </section>
  <section class="panel usdt-wallet-panel" id="hazaraWallet">
   <div class="usdt-wallet-heading"><span class="fx-kicker">NON-CUSTODIAL WALLET</span><h3>کیف پول اختصاصی تتر</h3><p class="muted">کیف پول شخصی خودت را وصل کن. کلید خصوصی و عبارت بازیابی در اختیار خودت می‌ماند.</p></div>
@@ -151,5 +168,6 @@
 <script src="./language.js?v=e3b2696"></script>
 <script src="./car-game.js?v=20261226-real-engine-motion-10"></script>
 <script src="demo-trading.js?v=demo-1000-1"></script>
+<script src="real-account.js?v=real-account-1"></script>
 </body>
 </html>

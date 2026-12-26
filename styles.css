@@ -305,3 +305,18 @@ main{padding-bottom:94px!important}
 .fx-exchange .fx-rate span{text-align:center;font-size:10px}.fx-exchange .fx-rate span strong{font-size:11px}
 @media(min-width:650px){.fx-exchange .fx-rates{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.fx-demo-lower{grid-template-columns:1fr}.fx-demo-balance{gap:5px}.fx-demo-balance>div{padding:8px 6px}.fx-demo-form{grid-template-columns:1fr 1fr}.fx-exchange .fx-chart-canvas-wrap{height:350px}}
+
+/* Account mode switcher */
+.fx-account-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:6px;margin:0 0 10px}
+.fx-account-tab{border:1px solid #34445a;background:#111a27;color:#c5d0df;border-radius:11px;padding:12px 8px;font-weight:800;font-size:13px}
+.fx-account-tab.active{background:linear-gradient(135deg,#174e42,#12372f);border-color:#3eaa83;color:#9af0ca;box-shadow:inset 0 0 0 1px #3eaa8344}
+.fx-real-account{margin:0 0 14px;padding:15px}
+.fx-real-account[hidden]{display:none!important}
+.fx-real-pill{border:1px solid #8b7442;color:#f1ce83;border-radius:20px;padding:5px 9px;font-size:10px;white-space:nowrap}
+.fx-real-status{margin:14px 0;padding:13px;background:#101a29;border:1px solid #3c4656;border-radius:12px}
+.fx-real-status strong{font-size:13px;color:#f3d58f}
+.fx-real-status p{margin:7px 0 0;color:#aab8c8;font-size:11px;line-height:1.9}
+.fx-real-select-label{display:grid;gap:6px;color:#c3cedb;font-size:12px}
+.fx-real-actions{margin-top:10px}
+.fx-real-actions .btn{width:100%;background:#74582a;color:#fff}
+@media(min-width:650px){.fx-account-switch,.fx-real-account,.fx-demo{max-width:100%}}
