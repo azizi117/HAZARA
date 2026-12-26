@@ -74,3 +74,67 @@
 .tile-meta{position:absolute;right:6px;bottom:6px;padding:3px 7px;border-radius:8px;background:#000a;font-size:10px}
 .post-highlight{outline:2px solid var(--gold);box-shadow:0 0 0 5px #e7bb6944;transition:box-shadow .3s}
 @media(min-width:650px){.explore-grid,.profile-post-grid{gap:8px}.explore-tile{border-radius:12px}}
+
+
+/* HAZARA Instagram-inspired full interface refresh */
+:root{--ig-bg:#080a0f;--ig-panel:#11151d;--ig-line:#252b36;--ig-text:#f4f5f7;--ig-muted:#9ba4b2;--ig-accent:#d9ad55}
+html,body{background:var(--ig-bg)!important;color:var(--ig-text)!important}
+.app{max-width:760px;margin:0 auto;background:var(--ig-bg);min-height:100vh}
+.topbar{position:sticky;top:0;z-index:35;min-height:58px;padding:8px 14px!important;background:#080a0ff2!important;backdrop-filter:blur(18px);border-bottom:1px solid var(--ig-line)!important;box-shadow:none!important}
+.brand{font-size:20px!important;font-weight:900;letter-spacing:-.4px}
+.brandmark{width:34px!important;height:34px!important;border-radius:12px!important;background:linear-gradient(145deg,#f8dfa0,#b47b2c)!important;color:#201606!important}
+.brand small{display:none!important}
+.top-actions{gap:7px!important}
+.top-actions .iconbtn{width:38px;height:38px;border:0!important;border-radius:50%!important;background:#171c26!important;color:#f5f6f8!important;font-size:19px!important}
+.language-select{height:32px!important;max-width:86px!important;background:#171c26!important;border-color:#343b49!important;color:#e9edf4!important}
+main{padding-bottom:94px!important}
+.page{padding:0 0 18px!important}
+#page-home .hero{display:none!important}
+#page-home .tabs{display:none!important}
+.stories{display:flex!important;gap:14px!important;overflow-x:auto!important;scrollbar-width:none!important;padding:13px 12px 14px!important;margin:0!important;border-bottom:1px solid var(--ig-line)!important}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 68px!important;width:68px!important;max-width:68px!important;font-size:10px!important;color:#d9dee7!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.story-ring{width:62px!important;height:62px!important;padding:3px!important;border-radius:50%!important;background:linear-gradient(35deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
+.story-ring>img,.story-ring>.avatar,.story-ring>.avatar-placeholder{width:100%!important;height:100%!important;border-radius:50%!important;border:2px solid #090b10!important;object-fit:cover}
+.story-ring .plus{width:100%!important;height:100%!important;border-radius:50%!important;background:#171c26!important;border:2px solid #090b10!important;color:#fff!important;font-size:28px!important}
+#page-home .panel{margin:10px 0!important;padding:12px!important;border:0!important;border-bottom:1px solid var(--ig-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.composer{display:flex!important;align-items:center!important;gap:10px!important}
+.composer textarea{min-height:42px!important;max-height:90px!important;border-radius:22px!important;background:#171c26!important;border:1px solid #303846!important;color:#f6f7fa!important;padding:11px 15px!important}
+.composer-actions{display:flex!important;align-items:center!important;gap:8px!important;margin-top:9px!important}
+.composer-actions .btn{border-radius:10px!important;padding:9px 13px!important}
+#feed{display:block!important}
+.post{margin:0 0 13px!important;padding:0 0 12px!important;border:0!important;border-bottom:1px solid var(--ig-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.post-head{padding:10px 13px!important;gap:10px!important}
+.post-head .avatar{width:39px!important;height:39px!important;border:2px solid #d45b86!important;padding:2px!important}
+.post-head .who b{font-size:13px!important;color:#f5f6f8!important}
+.post-head .who small{font-size:10px!important;color:#929baa!important}
+.post-head .action{margin-right:auto!important;border:1px solid #343b49!important;border-radius:9px!important;padding:6px 11px!important;color:#e8c477!important}
+.post-text{padding:0 14px!important;margin:5px 0 10px!important;font-size:13px!important;color:#e7eaf0!important}
+.post-media{width:100%!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:0!important;background:#050609!important}
+.post-actions{padding:9px 12px 0!important;margin:0!important;border:0!important;gap:5px!important}
+.post-actions .action{font-size:21px!important;padding:4px 7px!important;color:#e9edf3!important}
+.post-actions .action:first-child{font-size:20px!important}
+.post-actions .action.liked{color:#ff466b!important}
+.post-foot{padding:0 14px!important;color:#aab2bf!important;font-size:12px!important}
+.bottomnav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(760px,100%)!important;background:#080a0ff5!important;border-top:1px solid var(--ig-line)!important;box-shadow:0 -8px 25px #0008!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+.navinner{gap:2px!important}
+.navitem{min-height:53px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#c5cbd5!important;box-shadow:none!important;font-size:9px!important}
+.navitem span:first-child{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;color:#e9edf3!important;font-size:22px!important;clip-path:none!important;transform:none!important}
+.navitem span:last-child{color:#c5cbd5!important;text-shadow:none!important}
+.navitem.active{background:#1b202b!important;box-shadow:none!important;transform:none!important}
+.navitem.active span:first-child,.navitem.active span:last-child{color:#f2c66f!important}
+.navitem:nth-child(4),.navitem:nth-child(6){display:none!important}
+.profile-card{margin:12px!important;padding:16px!important;background:var(--ig-panel)!important;border:1px solid var(--ig-line)!important;border-radius:18px!important}
+.profile-top{align-items:center!important}
+.profile-top .avatar{width:82px!important;height:82px!important;border:3px solid #d9ad55!important}
+.profile-top h2{font-size:17px!important}
+.stat-card{background:#171c26!important;border:1px solid #2b3340!important;border-radius:13px!important;padding:12px!important}
+.profile-post-grid,.explore-grid{gap:2px!important;margin-top:10px!important}
+.explore-tile{border-radius:2px!important;aspect-ratio:1/1!important}
+.section-title{padding:14px!important;margin:0!important}
+.section-title h2{font-size:18px!important}
+#page-search .panel,#page-videos .post{border-radius:0!important}
+#page-search .searchrow{padding:0 12px!important}
+.field{background:#171c26!important;border:1px solid #303846!important;color:#f4f5f7!important}
+.btn{border-radius:11px!important}
+@media(min-width:650px){.post-media{aspect-ratio:1/1!important;max-height:650px!important}.stories{padding-left:18px!important}.page{padding-left:0!important;padding-right:0!important}}
