@@ -183,7 +183,17 @@ async function ludoMove(pi,ti){
 
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderAll();persist();
-sb.auth.getSession().then(({data})=>{cloudUser=data.session?.user||null;updateCloudStatus();if(cloudUser)syncCloud()});
-sb.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;updateCloudStatus();if(cloudUser)syncCloud()});
+function refreshLudoAfterAuth(){if($('ludo')?.classList.contains('active'))ludoRefresh()}
+sb.auth.getSession().then(({data,error})=>{
+ cloudUser=data?.session?.user||null;
+ updateCloudStatus();
+ if(cloudUser){syncCloud();refreshLudoAfterAuth()}
+});
+sb.auth.onAuthStateChange((_event,session)=>{
+ cloudUser=session?.user||null;
+ updateCloudStatus();
+ if(cloudUser){syncCloud();refreshLudoAfterAuth()}
+ else if($('ludo')?.classList.contains('active'))ludoRefresh()
+});
 </script>
 </body></html>
