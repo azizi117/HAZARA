@@ -5,7 +5,7 @@ const SUPABASE_ANON_KEY='sb_publishable_pwHt4HLIEA0p0XYfLMOrMA_AefsjM-C';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fallback='https://www.bamyanpress.com/IMG/png/hazaradambura_6_.png';
+const fallback='https://upload.wikimedia.org/wikipedia/commons/4/41/BamyanBuddha_Smaller_1.jpg';
 let session=null,me=null,posts=[],stories=[],following=[],likes=[],comments=[],people={},page='home',searchResults=[],wordScore=0,wordRound=0,wordAnswer='',wordLetters=[],wordSelected=[],localVideoUrls=new Map();
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display='none',2800)}
 const LOCAL_MEDIA_DB='hazara-local-media-v1';
@@ -14,7 +14,7 @@ async function saveLocalVideo(key,file){const db=await openLocalMediaDB();try{aw
 async function getLocalVideo(key){const db=await openLocalMediaDB();try{return await new Promise((resolve,reject)=>{const q=db.transaction('videos','readonly').objectStore('videos').get(key);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error)})}finally{db.close()}}
 async function hydrateLocalVideos(root){for(const el of root.querySelectorAll('[data-local-video]')){try{const key=el.dataset.localVideo,rec=await getLocalVideo(key);if(!rec){el.textContent='ویدئو در حافظه این گوشی پیدا نشد.';continue}let url=localVideoUrls.get(key);if(!url){url=URL.createObjectURL(rec.blob);localVideoUrls.set(key,url)}const v=document.createElement('video');v.className='post-media';v.controls=true;v.playsInline=true;v.src=url;el.replaceWith(v)}catch(e){el.textContent='خواندن ویدئو ممکن نشد.'}}}
 function initials(n){return esc((n||'ه').trim().slice(0,1))}
-function avatar(url,name){return '<img class="avatar" src="'+esc(url||fallback)+'" alt="'+esc(name||'کاربر')+'" onerror="this.src=\''+fallback+'\'">'}
+function avatar(url,name){return '<img class="avatar" src="'+fallback+'" alt="'+esc(name||'کاربر')+'" onerror="this.src=\''+fallback+'\'">'}
 function showPage(id){page=id;if(id==='videos')renderVideos();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='profile')renderProfile();if(id==='messages')loadMessages();if(id==='earn')loadEarnings();if(id==='notifications')loadNotifications();window.scrollTo({top:0,behavior:'smooth'})}
 function openModal(id){$(id).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
