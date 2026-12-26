@@ -20,8 +20,32 @@ function openModal(id){$(id).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
 function signed(){if(!session){showPage('account');toast('برای این کار وارد حساب شو');return false}return true}
 function timeAgo(t){const m=Math.max(1,Math.floor((Date.now()-new Date(t).getTime())/60000));if(m<60)return m+' دقیقه پیش';if(m<1440)return Math.floor(m/60)+' ساعت پیش';return Math.floor(m/1440)+' روز پیش'}
-async function authChanged(s){session=s; if(s){await ensureProfile();await loadAll()}else{me=null;posts=[];stories=[];following=[];followers=[];likes=[];comments=[];people={};renderAll()}renderAccount()}
-async function ensureProfile(){const u=session.user;let {data,error}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();if(error)throw error;if(!data){const name=u.user_metadata?.name||'کاربر هزاره‌جات';const handle=u.user_metadata?.handle||('user_'+u.id.slice(0,8));const ins=await sb.from('profiles').insert({id:u.id,name,handle});if(ins.error)throw ins.error;({data,error}=await sb.from('profiles').select('*').eq('id',u.id).single());if(error)throw error}me=data}
+async function authChanged(s){session=s;if(s){try{await ensureProfile();await loadAll()}catch(e){console.error('HAZARA profile load:',e);me=null;toast('خطای ذخیره پروفایل: '+(e.message||e))}}else{me=null;posts=[];stories=[];following=[];followers=[];likes=[];comments=[];people={};renderAll()}renderAccount()}
+async function ensureProfile(){
+ const u=session.user;
+ let {data,error}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const name=String(u.user_metadata?.name||'کاربر هزاره‌جات').trim()||'کاربر هزاره‌جات';
+  const requested=String(u.user_metadata?.handle||'').trim().replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,'').slice(0,32);
+  const candidates=[requested||('user_'+u.id.replace(/-/g,'').slice(0,8)),'user_'+u.id.replace(/-/g,'').slice(0,12)];
+  let lastError=null;
+  for(const handle of [...new Set(candidates)]){
+   const ins=await sb.from('profiles').insert({id:u.id,name,handle});
+   if(!ins.error){lastError=null;break}
+   if(ins.error.code==='23505'){
+    const again=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
+    if(again.error)throw again.error;
+    if(again.data){data=again.data;lastError=null;break}
+    lastError=ins.error;continue;
+   }
+   throw ins.error;
+  }
+  if(lastError)throw lastError;
+  if(!data){const result=await sb.from('profiles').select('*').eq('id',u.id).single();data=result.data;error=result.error;if(error)throw error}
+ }
+ me=data;
+}
 async function loadAll(){try{
 const [p,s,f,fr,l,c]=await Promise.all([
 sb.from('posts').select('*').order('created_at',{ascending:false}).limit(100),
@@ -49,7 +73,7 @@ function renderAll(){renderStories();renderFeed();renderProfile();renderAccount(
 function renderAccount(){const on=!!session;$('accountState').textContent=on?'واردشده: '+(me?.name||session.user.email):'برای استفاده از امکانات آنلاین وارد حساب شو';$('authForms').classList.toggle('hidden',on);$('signedIn').classList.toggle('hidden',!on);if(on){$('signedName').textContent=me?.name||'حساب کاربری';$('signedEmail').textContent=session.user.email||''}const slot=$('composerAvatar');if(slot)slot.innerHTML=avatar(me?.avatar_url,me?.name)}
 function showFollowList(kind){const ids=kind==='followers'?followers:following;const box=$('followList');if(!box)return;const label=kind==='followers'?'دنبال‌کننده‌ها':'دنبال‌شونده‌ها';box.innerHTML='<h3 style="margin-top:16px">'+label+'</h3>'+(ids.length?ids.map(id=>{const p=person(id);return '<div class="chat-person">'+avatar(p.avatar_url,p.name)+'<span><b>'+esc(p.name)+'</b><small>@'+esc(p.handle)+'</small></span></div>'}).join(''):'<div class="empty">هنوز کسی اینجا نیست.</div>')}
 function renderProfile(){if(!me){$('profileContent').innerHTML='<div class="empty">برای دیدن پروفایل وارد حساب شو.</div>';return}const mine=posts.filter(p=>p.user_id===session.user.id);$('profileContent').innerHTML='<div class="profile-card"><div class="profile-top">'+avatar(me.avatar_url,me.name)+'<div><h2>'+esc(me.name)+'</h2><p>@'+esc(me.handle)+'</p><p>'+esc(me.bio||'هنوز توضیحی ننوشته‌ای')+'</p></div></div><button class="btn secondary" style="margin-top:12px;width:100%" data-action="change-avatar">انتخاب عکس دلخواه</button><div class="stat-card" style="margin-top:15px"><b>'+mine.length+'</b><span>پست‌ها</span></div><div class="grid2" style="margin-top:10px"><button class="stat-card follow-stat" data-action="show-follow-list" data-kind="following"><b>'+following.length+'</b><span>دنبال‌شونده</span></button><button class="stat-card follow-stat" data-action="show-follow-list" data-kind="followers"><b>'+followers.length+'</b><span>دنبال‌کننده</span></button></div><div id="followList"></div><button class="btn secondary" style="margin-top:12px;width:100%" data-action="edit-profile">ویرایش نام و آیدی</button></div>'+mine.map(postCard).join('')}
-async function signUp(){const name=$('signupName').value.trim(),handle=$('signupHandle').value.trim().replace(/^@/,''),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!name||!handle||!email||password.length<6){toast('همه موارد را وارد کن؛ رمز حداقل ۶ حرف');return}const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,handle}}});if(error){toast(error.message);return}if(data.session){await authChanged(data.session);toast('حساب ساخته شد')}else toast('ثبت‌نام انجام شد؛ ایمیل تأیید را بررسی کن')}
+async function signUp(){const name=$('signupName').value.trim(),handle=$('signupHandle').value.trim().replace(/^@/,''),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!name||!handle||!email||password.length<6){toast('همه موارد را وارد کن؛ رمز حداقل ۶ حرف');return}try{const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,handle}}});if(error)throw error;if(data.session){await authChanged(data.session);if(me)toast('حساب ساخته شد')}else toast('ثبت‌نام انجام شد؛ ایمیل تأیید را بررسی کن')}catch(e){console.error('HAZARA signup:',e);toast('ثبت‌نام ناموفق: '+(e.message||e))}}
 async function signIn(){const email=$('loginEmail').value.trim(),password=$('loginPassword').value;const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){toast(error.message);return}await authChanged(data.session);toast('خوش آمدی')}
 async function signOut(){const {error}=await sb.auth.signOut();if(error){toast(error.message);return}await authChanged(null);showPage('home');toast('از حساب خارج شدی')}
 async function upload(file){
