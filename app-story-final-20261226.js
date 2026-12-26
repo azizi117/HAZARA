@@ -164,7 +164,7 @@ async function loadMessages(){
    const {data:gm,error:ge}=await sb.from('chat_group_messages').select('*').eq('group_id',space.id).order('created_at',{ascending:true}).limit(500);
    if(ge){$('messageList').textContent=ge.message;return}
    const sendAllowed=space.kind!=='channel'||space.owner_id===session.user.id;
-   $('messageList').innerHTML=(gm||[]).map(m=>'<div class="message '+(m.sender_id===session.user.id?'mine':'')+'"><small>'+esc(m.sender_id===session.user.id?'من':(people[m.sender_id]?.name||'عضو'))+' · '+timeAgo(m.created_at)+'</small><div>'+esc(m.text)+'</div></div>').join('')||'<div class="empty">هنوز پیامی در این فضا نیست.</div>';
+   $('messageList').innerHTML=(gm||[]).map(m=>renderChatMessage(m,m.sender_id===session.user.id?'من':(people[m.sender_id]?.name||'عضو'))).join('')||'<div class="empty">هنوز پیامی در این فضا نیست.</div>';
    $('messageText').disabled=!sendAllowed;$('sendMessage').disabled=!sendAllowed;
    $('messageText').placeholder=sendAllowed?'پیام در '+space.name+'...':'فقط سازنده کانال می‌تواند پیام بفرستد';
    $('spaceManage').innerHTML=space.owner_id===session.user.id?'<button class="btn secondary" data-action="add-space-member" data-id="'+space.id+'">＋ افزودن عضو با نام کاربری</button>':'';
@@ -174,7 +174,7 @@ async function loadMessages(){
  if(!currentChatId||(!following.includes(currentChatId)&&!ids.includes(currentChatId)))currentChatId=followed[0]?.id||ids[0]||null;
  const active=pp[currentChatId];
  $('activeChatName').textContent=active?active.name+' · @'+active.handle:'یک مخاطب را انتخاب کن';
- $('messageList').innerHTML=currentChatId?data.filter(m=>(m.sender_id===session.user.id&&m.recipient_id===currentChatId)||(m.sender_id===currentChatId&&m.recipient_id===session.user.id)).map(m=>'<div class="message '+(m.sender_id===session.user.id?'mine':'')+'"><small>'+esc(m.sender_id===session.user.id?'من':active?.name||'کاربر')+' · '+timeAgo(m.created_at)+'</small><div>'+esc(m.text)+'</div></div>').join('')||'<div class="empty">هنوز گفت‌وگویی ندارید؛ اولین پیام را بفرست.</div>':'<div class="empty">برای پیام دادن یکی از دنبال‌شده‌ها را انتخاب کن.</div>';
+ $('messageList').innerHTML=currentChatId?data.filter(m=>(m.sender_id===session.user.id&&m.recipient_id===currentChatId)||(m.sender_id===currentChatId&&m.recipient_id===session.user.id)).map(m=>renderChatMessage(m,m.sender_id===session.user.id?'من':active?.name||'کاربر')).join('')||'<div class="empty">هنوز گفت‌وگویی ندارید؛ اولین پیام را بفرست.</div>':'<div class="empty">برای پیام دادن یکی از دنبال‌شده‌ها را انتخاب کن.</div>';
  $('messageText').disabled=!currentChatId;$('sendMessage').disabled=!currentChatId;$('messageText').placeholder='پیامت...';$('spaceManage').innerHTML='';
 }
 async function openChat(id){currentChatId=id;currentChatMode='direct';await loadMessages()}
@@ -202,14 +202,27 @@ async function addSpaceMember(id){
  if(insertError){toast('افزودن عضو ناموفق: '+insertError.message);return}
  toast(user.name+' به گروه اضافه شد');
 }
+function renderChatMessage(m,sender){
+ const media=m.media_url?((m.media_kind==='image')?'<a href="'+esc(m.media_url)+'" target="_blank" rel="noopener"><img class="chat-attachment-image" src="'+esc(m.media_url)+'" alt="'+esc(m.media_name||'تصویر پیام')+'" loading="lazy"></a>':(m.media_kind==='video')?'<video class="chat-attachment-video" controls playsinline preload="metadata" src="'+esc(m.media_url)+'"></video>':(m.media_kind==='audio')?'<audio class="chat-attachment-audio" controls preload="metadata" src="'+esc(m.media_url)+'"></audio>':'<a class="chat-file-link" href="'+esc(m.media_url)+'" target="_blank" rel="noopener">📄 '+esc(m.media_name||'دریافت فایل')+'</a>'):'';
+ return '<div class="message '+(m.sender_id===session.user.id?'mine':'')+'"><small>'+esc(sender)+' · '+timeAgo(m.created_at)+'</small>'+(m.text?'<div>'+esc(m.text)+'</div>':'')+media+'</div>';
+}
 async function sendMessage(){
  if(!signed())return;
- const text=$('messageText').value.trim();if(!currentChatId||!text){toast('پیام را بنویس');return}
- let result;
- if(currentChatMode==='group')result=await sb.from('chat_group_messages').insert({group_id:currentChatId,sender_id:session.user.id,text});
- else result=await sb.from('messages').insert({sender_id:session.user.id,recipient_id:currentChatId,text});
- if(result.error){toast(result.error.message);return}
- $('messageText').value='';await loadMessages();toast('پیام ارسال شد');
+ const text=$('messageText').value.trim(),file=$('messageFile').files?.[0]||null;
+ if(!currentChatId||(!text&&!file)){toast('پیام یا فایلی انتخاب کن');return}
+ const send=$('sendMessage');send.disabled=true;
+ try{
+  let media_url=null,media_kind=null,media_name=null;
+  if(file){toast('در حال بارگذاری فایل...');media_url=await upload(file);media_name=file.name;media_kind=file.type.startsWith('image/')?'image':file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':'file'}
+  const payload={text:text||'',media_url,media_kind,media_name};
+  let result;
+  if(currentChatMode==='group')result=await sb.from('chat_group_messages').insert({...payload,group_id:currentChatId,sender_id:session.user.id});
+  else result=await sb.from('messages').insert({...payload,sender_id:session.user.id,recipient_id:currentChatId});
+  if(result.error)throw result.error;
+  $('messageText').value='';$('messageFile').value='';$('messageFileName').textContent='';
+  await loadMessages();toast('پیام ارسال شد');
+ }catch(e){console.error('HAZARA chat send:',e);toast('ارسال ناموفق: '+(e.message||e))}
+ finally{send.disabled=false}
 }
 async function callSignal(signal){if(!callChannel||!callPeer)return;await callChannel.send({type:'broadcast',event:'call-signal',payload:{from:session.user.id,to:callPeer,signal}})}
 async function setupCallChannel(peerId){if(callChannel&&callPeer===peerId)return callChannel;callPeer=peerId;callChannel=incomingCallChannels.get(peerId);if(!callChannel){const ids=[session.user.id,peerId].sort();callChannel=sb.channel('hazara-call-'+ids.join('-'));await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('اتصال تماس برقرار نشد')),10000);callChannel.subscribe(status=>{if(status==='SUBSCRIBED'){clearTimeout(timer);resolve()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){clearTimeout(timer);reject(new Error('سرویس تماس در دسترس نیست'))}})});incomingCallChannels.set(peerId,callChannel)}return callChannel}
@@ -225,6 +238,6 @@ function chooseLetter(i){const x=wordLetters[i];if(!x||x.used)return;x.used=true
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;if(a==='nav')showPage(b.dataset.page);if(a==='show-follow-list')showFollowList(b.dataset.kind);if(a==='open-chat')openChat(id);if(a==='open-space')openSpace(id);if(a==='create-space')createSpace(b.dataset.kind);if(a==='add-space-member')addSpaceMember(id);if(a==='start-call'){if(callPeer&&callPeer!==id)finishCall(false);startCall(id)}if(a==='close-story-modal')closeModal('storyModal');if(a==='add-story'){if(!signed())return;openModal('storyModal')}if(a==='view-story')viewStory(id);if(a==='close-story')$('storyViewer').classList.remove('open');if(a==='like')toggleLike(id);if(a==='comment')addComment(id);if(a==='follow')toggleFollow(id);if(a==='delete-post')deletePost(id);if(a==='edit-profile')editProfile();if(a==='change-avatar')$('avatarFile').click();if(a==='letter')chooseLetter(Number(b.dataset.index));if(a==='share'){const p=posts.find(x=>x.id===id);if(p&&navigator.share)navigator.share({title:'هزاره‌جات',text:p.text||'یک پست در هزاره‌جات',url:location.href}).catch(()=>{});else toast('اشتراک‌گذاری در این دستگاه در دسترس نیست')}});
 $('avatarFile').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(!signed())return;if(!file.type.startsWith('image/')){toast('فقط عکس انتخاب کن');return}try{toast('در حال بارگذاری عکس...');const url=await upload(file);const {data,error}=await sb.from('profiles').update({avatar_url:url}).eq('id',session.user.id).select('id,avatar_url').maybeSingle();if(error)throw error;if(!data)throw new Error('سرور اجازه تغییر عکس پروفایل را نداد (RLS)');me={...me,avatar_url:data.avatar_url};await loadAll();toast('عکس پروفایل تغییر کرد')}catch(err){toast('تغییر عکس ناموفق: '+(err.message||err))}});
 $('publishPost').addEventListener('click',publishPost);$('publishStory').addEventListener('click',publishStory);$('signupBtn').addEventListener('click',signUp);$('loginBtn').addEventListener('click',signIn);$('logoutBtn').addEventListener('click',signOut);$('searchBtn').addEventListener('click',searchUsers);$('sendMessage').addEventListener('click',sendMessage);$('acceptCall').addEventListener('click',acceptCall);$('rejectCall').addEventListener('click',()=>finishCall(true));$('endCall').addEventListener('click',()=>finishCall(true));$('newWord').addEventListener('click',startWord);
-$('postFile').addEventListener('change',e=>{$('postFileName').textContent=e.target.files[0]?.name||''});$('storyFile').addEventListener('change',e=>{$('storyFileName').textContent=e.target.files[0]?.name||''});
+$('postFile').addEventListener('change',e=>{$('postFileName').textContent=e.target.files[0]?.name||''});$('messageFile').addEventListener('change',e=>{$('messageFileName').textContent=e.target.files[0]?.name||''});$('storyFile').addEventListener('change',e=>{$('storyFileName').textContent=e.target.files[0]?.name||''});
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 (async()=>{startWord();renderAccount();const {data,error}=await sb.auth.getSession();if(error)console.error(error);await authChanged(data.session);sb.auth.onAuthStateChange((_event,s)=>{setTimeout(()=>authChanged(s),0)});})();

@@ -57,3 +57,10 @@
 .chat-space-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chat-space-actions .btn{flex:1;min-width:120px}
 
 .follow-stat{border:0;cursor:pointer;color:inherit;font:inherit}.follow-stat span{display:block}.follow-stat:active{transform:scale(.98)}
+
+/* Messenger attachments */
+.message-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0}
+.chat-attachment-image,.chat-attachment-video{display:block;width:min(100%,360px);max-height:360px;object-fit:contain;border-radius:12px;margin-top:8px;background:#080b11}
+.chat-attachment-audio{display:block;width:min(100%,320px);margin-top:8px}
+.chat-file-link{display:inline-block;margin-top:8px;padding:9px 12px;border-radius:10px;background:#25344a;color:#f2d69a;text-decoration:none;overflow-wrap:anywhere}
+.message{max-width:min(88%,520px)}
