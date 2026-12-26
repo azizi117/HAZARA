@@ -40,14 +40,14 @@
  function connectCryptoStream(){
   if(ws&&ws.readyState<=1)return;
   try{
-   ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/usdtusdt@ticker');
+   ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker');
    ws.onmessage=e=>{
     try{
      const p=JSON.parse(e.data).data,s=p.s,price=Number(p.c);
      if(!Number.isFinite(price))return;
      if(!cryptoRates.bitcoin)cryptoRates.bitcoin={};
      if(!cryptoRates.ethereum)cryptoRates.ethereum={};
-     if(!cryptoRates.tether)cryptoRates.tether={};
+     if(!cryptoRates.tether)cryptoRates.tether={usd:1};
      if(s==='BTCUSDT')cryptoRates.bitcoin.usd=price;
      if(s==='ETHUSDT')cryptoRates.ethereum.usd=price;
      if(s==='USDTUSDT')cryptoRates.tether.usd=price;
