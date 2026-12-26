@@ -236,3 +236,38 @@ begin
   create policy "hazara media owner upload" on storage.objects for insert to authenticated with check(bucket_id='hazara-media' and (storage.foldername(name))[1]=auth.uid()::text);
  end if;
 end $$;
+
+
+-- Keep legacy profile columns populated if an older trigger/schema still has them.
+do $$
+begin
+  if exists(select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='full_name') then
+    execute 'alter table public.profiles alter column full_name set default ''کاربر هزاره‌جات''';
+  end if;
+  if exists(select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='username') then
+    execute 'alter table public.profiles alter column username set default (''user_'' || substr(gen_random_uuid()::text,1,8))';
+  end if;
+end $$;
+
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare
+  v_name text := coalesce(new.raw_user_meta_data->>'name','کاربر هزاره‌جات');
+  v_handle text := coalesce(nullif(new.raw_user_meta_data->>'handle',''),'user_'||substr(new.id::text,1,8));
+begin
+  insert into public.profiles(id,name,handle)
+  values(new.id,v_name,v_handle)
+  on conflict(id) do update set
+    name=case when public.profiles.name='' then excluded.name else public.profiles.name end,
+    handle=case when public.profiles.handle='' then excluded.handle else public.profiles.handle end;
+  if exists(select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='full_name') then
+    execute 'update public.profiles set full_name=$1 where id=$2 and (full_name is null or full_name='''')' using v_name,new.id;
+  end if;
+  if exists(select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='username') then
+    execute 'update public.profiles set username=$1 where id=$2 and (username is null or username='''')' using v_handle,new.id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+for each row execute function public.handle_new_user();
