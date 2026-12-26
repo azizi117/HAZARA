@@ -178,7 +178,10 @@ main{padding-bottom:94px!important}
 .fx-chart-controls .field{min-width:0;padding:9px;font-size:12px}
 .fx-chart-price{margin:12px 0 8px}.fx-chart-price strong{font-size:20px;font-variant-numeric:tabular-nums}.fx-chart-price span{font-size:12px;font-weight:800}
 .fx-chart-canvas-wrap{height:260px;position:relative;background:#0a1019;border:1px solid #263448;border-radius:12px;overflow:hidden}
-#fxCandleCanvas{display:block;width:100%;height:100%}
+#fxTradingViewFrame{display:block;width:100%;height:100%;border:0;background:#0a1019}
 .fx-chart-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#b9c5d5}
 .fx-chart-legend span{display:flex;align-items:center;gap:5px}.fx-chart-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}.fx-chart-legend .up{background:#24c78a}.fx-chart-legend .down{background:#f05d72}
 .fx-chart-legend small{color:var(--muted)}.fx-chart-note{font-size:10px;line-height:1.8;color:var(--muted);margin:8px 0 0}
+
+.fx-chart-canvas-wrap{height:420px}.fx-chart-controls select{min-width:0}
+@media(max-width:420px){.fx-chart-canvas-wrap{height:380px}}
