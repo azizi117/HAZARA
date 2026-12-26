@@ -119,7 +119,7 @@ async function toggleLike(id){
    ? await sb.from('likes').delete().eq('post_id',id).eq('user_id',uid)
    : await sb.from('likes').insert({post_id:id,user_id:uid});
   if(result.error&&result.error.code!=='23505')throw result.error;
-  if(!wasLiked&&result.error?.code==='23505')likes=previous;
+  if(!wasLiked&&result.error?.code==='23505')likes=[...previous,{post_id:id,user_id:uid}];
   renderAll();
  }catch(error){
   likes=previous;
