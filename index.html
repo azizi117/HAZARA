@@ -116,68 +116,6 @@ function viewStory(id){const s=stories.find(x=>String(x.id)===String(id));if(!s)
 async function saveProfile(){user.name=$('editName').value.trim()||user.name;user.handle=$('editHandle').value.trim()||user.handle;user.bio=$('editBio').value.trim();const f=$('avatarFile').files[0];if(f){if(f.size>2*1024*1024){toast('عکس پروفایل باید کمتر از ۲ مگابایت باشد');return}try{user.avatar=cloudUser?await uploadCloudMedia(f):await readFile(f)}catch(e){toast('خطا در آپلود عکس: '+e.message);return}}if(cloudUser){const {error}=await sb.from('profiles').update({full_name:user.name,username:user.handle.replace(/^@/,''),bio:user.bio,avatar_url:user.avatar}).eq('id',cloudUser.id);if(error){toast('خطا در ذخیره پروفایل: '+error.message);return}}if(persist()){renderAll();toast('پروفایل ذخیره شد')}}
 function sendMessage(){const to=$('messageTo').value.trim(),text=$('messageText').value.trim();if(!to||!text){toast('نام مخاطب و پیام را وارد کن');return}messages.unshift({id:Date.now(),to,text,created:Date.now()});if(persist()){$('messageText').value='';renderMessages();toast('پیام روی همین دستگاه ذخیره شد')}}
 
-const ludoColors=['red','blue','green','yellow'],ludoNames=['قرمز','آبی','سبز','زرد'];
-const ludoPath=Array.from({length:52},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/52;return{x:50+39*Math.cos(a),y:50+39*Math.sin(a)}});
-function ludoMsg(t){if($('ludoNotice'))$('ludoNotice').textContent=t}
-async function ludoCreate(cap){
- if(!cloudUser){ludoMsg('برای بازی آنلاین ابتدا وارد حساب شو.');return}
- try{const r=await sb.rpc('ludo_create_room',{p_capacity:cap});if(r.error)throw r.error;ludoRoomId=r.data;ludoMsg('اتاق ساخته شد؛ دوستانی را که دنبال می‌کنی دعوت کن.');await ludoLoad();await ludoInvitePicker()}catch(e){ludoMsg('خطا: '+e.message+' — SQL منچ را در Supabase اجرا کن.')}
-}
-async function ludoInvitePicker(){
- const box=$('ludoRooms');if(!box||!cloudUser)return;
- try{
- const f=await sb.from('follows').select('following_id').eq('follower_id',cloudUser.id);if(f.error)throw f.error;
- const ids=(f.data||[]).map(x=>x.following_id).filter(x=>x!==cloudUser.id);let ps=[];
- if(ids.length){const p=await sb.from('profiles').select('id,full_name,username').in('id',ids);if(p.error)throw p.error;ps=p.data||[]}
- ludoProfiles=Object.fromEntries(ps.map(x=>[x.id,x]));
- box.innerHTML='<h3>دعوت از دنبال‌شده‌ها</h3>'+(ps.length?ps.map(x=>'<div class="ludo-player"><b>'+esc(x.full_name||x.username||'کاربر')+'</b><button class="btn" onclick="ludoInvite(\''+x.id+'\')">دعوت</button></div>').join(''):'<p class="empty">کسی را دنبال نکرده‌ای.</p>');
- }catch(e){box.innerHTML='<p class="muted">'+esc(e.message)+'</p>'}
-}
-async function ludoInvite(uid){try{const r=await sb.rpc('ludo_send_invite',{p_room:ludoRoomId,p_user:uid});if(r.error)throw r.error;toast('دعوت بازی فرستاده شد')}catch(e){toast('ارسال دعوت: '+e.message)}}
-async function ludoRefresh(){
- if(!cloudUser){ludoMsg('برای منچ آنلاین وارد حساب کاربری شو.');return}
- try{
- const inv=await sb.from('ludo_invites').select('*').eq('receiver_id',cloudUser.id).eq('status','pending').order('created_at',{ascending:false});if(inv.error)throw inv.error;
- $('ludoInvites').innerHTML='<h3>دعوت‌های دریافتی</h3>'+(inv.data.length?inv.data.map(x=>'<div class="ludo-player"><span>دعوت به اتاق '+x.room_id.slice(0,8)+'</span><span><button class="btn" onclick="ludoRespond(\''+x.id+'\',true)">قبول</button> <button class="btn" onclick="ludoRespond(\''+x.id+'\',false)">رد</button></span></div>').join(''):'<p class="muted">درخواست بازی نداری.</p>');
- const mine=await sb.from('ludo_players').select('room_id').eq('user_id',cloudUser.id);if(mine.error)throw mine.error;
- const ids=[...new Set((mine.data||[]).map(x=>x.room_id))];
- if(ids.length){const rr=await sb.from('ludo_rooms').select('id,capacity,status').in('id',ids);if(rr.error)throw rr.error;$('ludoRooms').innerHTML+='<h3>اتاق‌های من</h3>'+rr.data.map(x=>'<div class="ludo-player"><span>'+x.capacity+' نفره · '+(x.status==='playing'?'در حال بازی':'در انتظار')+'</span><button class="btn" onclick="ludoOpen(\''+x.id+'\')">ورود</button></div>').join('')}
- else if(!ludoRoomId)$('ludoRooms').innerHTML='<p class="muted">هنوز عضو اتاقی نیستی؛ یک اتاق بساز یا دعوت را قبول کن.</p>';
- }catch(e){ludoMsg('خطای منچ: '+e.message+' — فایل SQL را در Supabase اجرا کن.')}
-}
-async function ludoRespond(id,accept){try{const r=await sb.rpc('ludo_respond_invite',{p_invite:id,p_accept:accept});if(r.error)throw r.error;toast(accept?'دعوت قبول شد':'دعوت رد شد');if(accept)await ludoOpen(r.data);else ludoRefresh()}catch(e){toast(e.message)}}
-async function ludoOpen(id){ludoRoomId=id;await ludoLoad();if(ludoTimer)clearInterval(ludoTimer);ludoTimer=setInterval(()=>ludoLoad(true),2500)}
-async function ludoLoad(silent){
- if(!ludoRoomId)return;
- try{
- const a=await sb.from('ludo_rooms').select('*').eq('id',ludoRoomId).single();if(a.error)throw a.error;
- const b=await sb.from('ludo_players').select('*').eq('room_id',ludoRoomId).order('seat');if(b.error)throw b.error;
- ludoRoom=a.data;ludoPlayers=b.data||[];const ids=ludoPlayers.map(x=>x.user_id);
- if(ids.length){const p=await sb.from('profiles').select('id,full_name,username').in('id',ids);if(!p.error)ludoProfiles=Object.fromEntries((p.data||[]).map(x=>[x.id,x]))}
- ludoState=ludoRoom.game_state&&Object.keys(ludoRoom.game_state).length?ludoRoom.game_state:null;
- if(!ludoState&&ludoPlayers.length&&ludoPlayers[0].user_id===cloudUser.id){ludoState={turn_user:cloudUser.id,dice:null,positions:Object.fromEntries(ludoPlayers.map(x=>[x.user_id,[-1,-1,-1,-1]])),winner:null};await ludoSave(ludoState)}
- ludoDraw();if(!silent)ludoMsg('اتاق '+ludoRoomId.slice(0,8)+' باز شد.');
- }catch(e){if(!silent)ludoMsg('بارگذاری اتاق ناموفق: '+e.message)}
-}
-async function ludoSave(st){const r=await sb.rpc('ludo_set_state',{p_room:ludoRoomId,p_state:st});if(r.error)throw r.error;ludoState=st}
-function ludoDraw(){
- const box=$('ludoRooms');if(!box||!ludoRoom)return;
- let board='<div class="ludo-board"><div class="ludo-track"></div><div class="ludo-center">منچ</div>';
- ludoPlayers.forEach((p,pi)=>{(ludoState.positions[p.user_id]||[-1,-1,-1,-1]).forEach((v,ti)=>{let x,y;if(v<0){const z=[[18,18],[82,18],[82,82],[18,82]][pi];x=z[0]+(ti%2)*8-4;y=z[1]+Math.floor(ti/2)*8-4}else if(v>=52){const z=[[42,42],[58,42],[58,58],[42,58]][pi];x=z[0]+(v-52)*1.4;y=z[1]}else{const z=ludoPath[(v+pi*13)%52];x=z.x;y=z.y}board+='<button class="ludo-token '+ludoColors[pi]+'" style="left:'+x+'%;top:'+y+'%" '+(ludoState.turn_user===cloudUser.id&&ludoState.dice!==null?'onclick="ludoMove('+pi+','+ti+')"':'disabled')+'>'+String(ti+1)+'</button>'})});
- board+='</div>';const active=ludoPlayers.find(x=>x.user_id===ludoState.turn_user);const name=ludoProfiles[active?.user_id]?.full_name||'بازیکن';
- box.innerHTML='<h3>اتاق منچ · '+ludoRoom.capacity+' نفره</h3>'+ludoPlayers.map((p,i)=>'<div class="ludo-player"><b>'+ludoNames[i]+' · '+esc(ludoProfiles[p.user_id]?.full_name||'بازیکن')+'</b><span>'+(p.user_id===ludoState.turn_user?'نوبت':'')+'</span></div>').join('')+board+'<div class="ludo-dice">🎲 '+(ludoState.dice===null?'—':ludoState.dice)+'</div><p class="muted" style="text-align:center">'+(ludoPlayers.length<ludoRoom.capacity?'منتظر '+(ludoRoom.capacity-ludoPlayers.length)+' بازیکن دیگر...':'نوبت '+esc(name))+'</p><div class="wg-actions"><button class="btn" onclick="ludoRoll()" '+(ludoPlayers.length!==ludoRoom.capacity||ludoState.turn_user!==cloudUser.id||ludoState.dice!==null?'disabled':'')+'>تاس بریز</button><button class="btn" onclick="ludoRefresh()">تازه‌سازی</button></div><p class="muted">پس از تاس، روی مهره خودت بزن. برای خروج از خانه باید ۶ بیاوری.</p>';
-}
-async function ludoRoll(){if(!ludoState||ludoState.turn_user!==cloudUser.id||ludoState.dice!==null)return;const st={...ludoState,dice:1+Math.floor(Math.random()*6)};try{await ludoSave(st);ludoDraw()}catch(e){toast(e.message)}}
-async function ludoMove(pi,ti){
- if(ludoState.turn_user!==cloudUser.id||ludoState.dice===null)return;const p=ludoPlayers[pi];if(!p||p.user_id!==cloudUser.id)return;
- const st=JSON.parse(JSON.stringify(ludoState)),arr=st.positions[p.user_id],old=arr[ti],d=st.dice;if(old<0&&d!==6){toast('برای بیرون‌آوردن مهره باید ۶ بیاوری');return}
- const next=old<0?0:old+d;if(next>57){toast('عدد تاس برای رسیدن به خانه زیاد است');return}arr[ti]=next;
- let capture=false;if(next<52){const g=(next+pi*13)%52;ludoPlayers.forEach((op,oi)=>{if(oi===pi)return;(st.positions[op.user_id]||[]).forEach((v,j)=>{if(v>=0&&v<52&&(v+oi*13)%52===g){st.positions[op.user_id][j]=-1;capture=true}})})}
- if(next===57)arr[ti]=58;const won=arr.every(v=>v===58);if(won)st.winner=p.user_id;const keep=d===6||capture||won;st.dice=null;
- if(!keep&&!won){const ix=(pi+1)%ludoPlayers.length;st.turn_user=ludoPlayers[ix].user_id}
- try{await ludoSave(st);ludoDraw();if(won)ludoMsg('برنده شدی! 🎉')}catch(e){toast(e.message)}
-}
-
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 renderAll();persist();
 sb.auth.getSession().then(({data,error})=>{
@@ -188,8 +126,7 @@ sb.auth.getSession().then(({data,error})=>{
 sb.auth.onAuthStateChange((_event,session)=>{
  cloudUser=session?.user||null;
  updateCloudStatus();
- if(cloudUser){syncCloud();refreshLudoAfterAuth()}
- else if($('ludo')?.classList.contains('active'))ludoRefresh()
+ if(cloudUser){syncCloud()}
 });
 </script>
 </body></html>
