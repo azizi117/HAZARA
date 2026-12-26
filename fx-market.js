@@ -5,8 +5,8 @@
  const fmt=(n,d=2)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(Number(n)||0);
  const toast=m=>{const t=$('toast');if(t){t.textContent=m;t.style.display='block';clearTimeout(window.hazaraFxToast);window.hazaraFxToast=setTimeout(()=>t.style.display='none',3200)}};
  let rates={},cryptoRates={},lastRateAt=null,orders=[],currentUser=null,ws=null,wsRetry=null,cryptoPoll=null;
- const currencies=['IRR','USD','EUR','GBP','PKR','AED','SAR','TRY','CAD','AUD','INR','CNY','JPY','CHF','NOK','SEK','DKK','BDT','LKR','NPR','RUB','ZAR','BRL','MXN','SGD','MYR','THB','KRW','NZD'];
- const names={IRR:'ریال ایران',USD:'دالر آمریکا',EUR:'یورو',GBP:'پوند',PKR:'روپیه پاکستان',AED:'درهم امارات',SAR:'ریال سعودی',TRY:'لیر ترکیه',CAD:'دالر کانادا',AUD:'دالر استرالیا',INR:'روپیه هند',CNY:'یوان چین',JPY:'ین جاپان',CHF:'فرانک سوییس',NOK:'کرون ناروی',SEK:'کرون سویدن',DKK:'کرون دانمارک',BDT:'تاکای بنگلادش',LKR:'روپیه سریلانکا',NPR:'روپیه نیپال',RUB:'روبل روسیه',ZAR:'رند آفریقای جنوبی',BRL:'رئال برزیل',MXN:'پزوی مکزیک',SGD:'دالر سنگاپور',MYR:'رینگیت مالزی',THB:'بات تایلند',KRW:'وون کوریای جنوبی',NZD:'دالر نیوزیلند'};
+ const currencies=['AFN','IRR','USD','EUR','GBP','PKR','AED','SAR','TRY','CAD','AUD','INR','CNY','JPY','CHF','NOK','SEK','DKK','BDT','LKR','NPR','RUB','ZAR','BRL','MXN','SGD','MYR','THB','KRW','NZD'];
+ const names={AFN:'افغانی افغانستان',IRR:'ریال ایران',USD:'دالر آمریکا',EUR:'یورو',GBP:'پوند',PKR:'روپیه پاکستان',AED:'درهم امارات',SAR:'ریال سعودی',TRY:'لیر ترکیه',CAD:'دالر کانادا',AUD:'دالر استرالیا',INR:'روپیه هند',CNY:'یوان چین',JPY:'ین جاپان',CHF:'فرانک سوییس',NOK:'کرون ناروی',SEK:'کرون سویدن',DKK:'کرون دانمارک',BDT:'تاکای بنگلادش',LKR:'روپیه سریلانکا',NPR:'روپیه نیپال',RUB:'روبل روسیه',ZAR:'رند آفریقای جنوبی',BRL:'رئال برزیل',MXN:'پزوی مکزیک',SGD:'دالر سنگاپور',MYR:'رینگیت مالزی',THB:'بات تایلند',KRW:'وون کوریای جنوبی',NZD:'دالر نیوزیلند'};
  async function loadRates(){
   const root=$('fxRates');if(!root)return;
   try{
@@ -135,5 +135,6 @@
  sb.auth.onAuthStateChange((_e,s)=>{currentUser=s?.user||null;if($('page-market')?.classList.contains('active'))loadOrders()});
  loadRates();loadCryptoFallback();loadBinancePrices();connectCryptoStream();refreshUser().then(loadOrders);
  setInterval(loadRates,300000);
- cryptoPoll=setInterval(loadCryptoFallback,60000);\n setInterval(loadBinancePrices,15000);
+ cryptoPoll=setInterval(loadCryptoFallback,60000);
+ setInterval(loadBinancePrices,15000);
 })();
