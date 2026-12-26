@@ -10,9 +10,6 @@
    const x=JSON.parse(localStorage.getItem(KEY)||'null');
    if(x&&Number.isFinite(x.cash)&&Array.isArray(x.trades)&&x.positions){
     x.openTrades=Array.isArray(x.openTrades)?x.openTrades:[];x.realized=Number(x.realized)||0;
-    // Convert any experimental short positions back to available USDT; this is a spot-only account.
-    x.openTrades.forEach(t=>{if(t.side==='short'&&t.status==='open'){x.cash+=(Number(t.margin)||0);t.remaining=0;t.status='closed';t.closedAt=Date.now();t.migratedToSpot=true;}});
-    x.openTrades=x.openTrades.filter(t=>t.side!=='short'||t.migratedToSpot);
     x.openTrades=x.openTrades.filter(t=>t.status==='open'&&t.remaining>1e-10);
     if(!x.openTrades.length)for(const [asset,p] of Object.entries(x.positions))if(p.qty>1e-10)x.openTrades.push({id:'legacy-'+asset,asset,side:'long',qty:p.qty,remaining:p.qty,entry:p.avg,margin:p.qty*p.avg,openedAt:Date.now(),status:'open'});
     x.openTrades.forEach(t=>{t.side=t.side==='short'?'short':'long';if(!Number.isFinite(t.margin)||t.margin<=0)t.margin=t.entry*t.remaining;});
