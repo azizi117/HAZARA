@@ -24,7 +24,7 @@
   const q=($('fxSearch')?.value||'').trim().toUpperCase();
   const fiat=currencies.filter(c=>rates[c]&&(!q||c.includes(q)||String(names[c]||'').includes(q))).map(c=>'<div class="fx-rate"><b>'+c+'<br><small>'+esc(names[c]||c)+'</small></b><span>'+fmt(rates[c],c==='IRR'?0:4)+'</span></div>').join('');
   const usdIrr=Number(rates.IRR)||0;
-  const coins=[['BTC','بیت‌کوین','bitcoin'],['ETH','اتریوم','ethereum'],['USDT','تتر','tether']];
+  const coins=[['BTC','بیت‌کوین','bitcoin'],['ETH','اتریوم','ethereum'],['TON','تون','the-open-network'],['TRX','ترون','tron'],['DOGE','دوج‌کوین','dogecoin'],['USDT','تتر','tether'],['GOLD','طلا (توکن با پشتوانه طلا)','pax-gold'],['SILVER','نقره (توکن با پشتوانه نقره)','kinesis-silver']];
   const crypto=coins.filter(x=>cryptoRates[x[2]]?.usd&&(!q||x[0].includes(q)||x[1].includes(q))).map(x=>{
    const usd=Number(cryptoRates[x[2]].usd),irr=usd*usdIrr;
    return '<div class="fx-rate fx-crypto-rate"><b>'+x[0]+'<br><small>'+x[1]+'</small></b><span><strong>$'+fmt(usd,2)+'</strong><small class="fx-irr-price">'+fmt(irr,0)+' ریال</small></span></div>';
@@ -33,23 +33,31 @@
  }
  async function loadCryptoFallback(){
   try{
-   const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd',{cache:'no-store'});
+   const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,the-open-network,tron,dogecoin,tether,pax-gold,kinesis-silver&vs_currencies=usd',{cache:'no-store'});
    if(r.ok){cryptoRates=await r.json();renderRates()}
   }catch(e){console.warn('Crypto fallback:',e)}
  }
  function connectCryptoStream(){
   if(ws&&ws.readyState<=1)return;
   try{
-   ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker');
+   ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/tonusdt@ticker/trxusdt@ticker/dogeusdt@ticker/paxgusdt@ticker');
    ws.onmessage=e=>{
     try{
      const p=JSON.parse(e.data).data,s=p.s,price=Number(p.c);
      if(!Number.isFinite(price))return;
      if(!cryptoRates.bitcoin)cryptoRates.bitcoin={};
      if(!cryptoRates.ethereum)cryptoRates.ethereum={};
+     if(!cryptoRates['the-open-network'])cryptoRates['the-open-network']={};
+     if(!cryptoRates.tron)cryptoRates.tron={};
+     if(!cryptoRates.dogecoin)cryptoRates.dogecoin={};
+     if(!cryptoRates['pax-gold'])cryptoRates['pax-gold']={};
      if(!cryptoRates.tether)cryptoRates.tether={usd:1};
      if(s==='BTCUSDT')cryptoRates.bitcoin.usd=price;
      if(s==='ETHUSDT')cryptoRates.ethereum.usd=price;
+     if(s==='TONUSDT')cryptoRates['the-open-network'].usd=price;
+     if(s==='TRXUSDT')cryptoRates.tron.usd=price;
+     if(s==='DOGEUSDT')cryptoRates.dogecoin.usd=price;
+     if(s==='PAXGUSDT')cryptoRates['pax-gold'].usd=price;
      if(s==='USDTUSDT')cryptoRates.tether.usd=price;
      renderRates();
     }catch(_){}
@@ -81,9 +89,9 @@
   if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(price)||price<=0){toast('مقدار و قیمت باید بزرگ‌تر از صفر باشد');return}
   const btn=$('fxSubmit');btn.disabled=true;btn.textContent='در حال ثبت…';
   try{
-   const payload={user_id:currentUser.id,side:$('fxSide').value,asset_code:$('fxAsset').value,amount,quote_currency:'IRR',unit_price:price,location:$('fxLocation').value.trim(),contact:$('fxContact').value.trim(),note:$('fxNote').value.trim()};
+   const payload={user_id:currentUser.id,side:$('fxSide').value,asset_code:$('fxAsset').value,amount,quote_currency:$('fxQuote').value,unit_price:price,location:$('fxLocation').value.trim(),contact:$('fxContact').value.trim(),note:$('fxNote').value.trim()};
    const {error}=await sb.from('fx_market_orders').insert(payload);if(error)throw error;
-   ['fxAmount','fxPrice','fxLocation','fxContact','fxNote'].forEach(id=>$(id).value='');toast('پیشنهاد با واحد ریال ایران ثبت شد');await loadOrders();
+   ['fxAmount','fxPrice','fxLocation','fxContact','fxNote'].forEach(id=>$(id).value='');toast('پیشنهاد با واحد '+$('fxQuote').value+' ثبت شد');await loadOrders();
   }catch(e){toast('ثبت سفارش ناموفق: '+(e.message||e))}
   finally{btn.disabled=false;btn.textContent='ثبت پیشنهاد در دفتر سفارش'}
  }
