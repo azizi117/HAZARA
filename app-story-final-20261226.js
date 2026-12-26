@@ -171,10 +171,10 @@ async function loadMessages(){
  if(groupResult.error){$('messageList').textContent=groupResult.error.message;return}
  chatSpaces=groupResult.data||[];
  const data=mr.data||[];
- const ids=[...new Set([...following,...data.map(m=>m.sender_id===session.user.id?m.recipient_id:m.sender_id)])];
+ const ids=[...new Set([...following,...followers,...data.map(m=>m.sender_id===session.user.id?m.recipient_id:m.sender_id)])];
  let pp={};
  if(ids.length){const q=await sb.from('profiles').select('id,name,handle,avatar_url').in('id',ids);if(q.error){$('messageList').textContent=q.error.message;return}(q.data||[]).forEach(p=>{pp[p.id]=p;people[p.id]=p})}
- const followed=following.map(id=>pp[id]).filter(Boolean);
+ const followed=following.map(id=>pp[id]).filter(Boolean);\n const followerPeople=followers.filter(id=>!following.includes(id)).map(id=>pp[id]).filter(Boolean);
  ensureIncomingCallChannels(following);
  $('followedChats').innerHTML=
   '<div class="chat-space-actions"><button class="btn" data-action="create-space" data-kind="group">＋ ساخت گروه</button><button class="btn secondary" data-action="create-space" data-kind="channel">＋ ساخت کانال</button></div>'+
@@ -182,7 +182,7 @@ async function loadMessages(){
   (chatSpaces.map(g=>'<button class="chat-person '+(currentChatMode==='group'&&currentChatId===g.id?'selected':'')+'" data-action="open-space" data-id="'+g.id+'"><span class="space-icon">'+(g.kind==='channel'?'◉':'👥')+'</span><span><b>'+esc(g.name)+'</b><small>'+(g.kind==='channel'?'کانال':'گروه')+'</small></span></button>').join('')||'<div class="muted">هنوز گروه یا کانالی نساختی یا عضو نشده‌ای.</div>')+
   '<h4>افرادی که دنبال می‌کنی</h4>'+
   followed.map(p=>'<button class="chat-person '+(currentChatMode==='direct'&&currentChatId===p.id?'selected':'')+'" data-action="open-chat" data-id="'+p.id+'">'+avatar(p.avatar_url,p.name)+'<span><b>'+esc(p.name)+'</b><small>@'+esc(p.handle)+'</small></span><span class="chat-actions"><span>پیام</span><span class="call-mini" data-action="start-call" data-id="'+p.id+'" title="تماس صوتی">☎</span></span></button>').join('')||
-  '<div class="empty">هنوز کسی را دنبال نکردی. از بخش کشف کاربران، افراد را دنبال کن.</div>';
+  '<div class="empty">هنوز کسی را دنبال نکردی.</div>' +\n  (followerPeople.length?'<h4>دنبال‌کننده‌های من</h4>'+followerPeople.map(p=>'<button class="chat-person '+(currentChatMode==='direct'&&currentChatId===p.id?'selected':'')+'" data-action="open-chat" data-id="'+p.id+'">'+avatar(p.avatar_url,p.name)+'<span><b>'+esc(p.name)+'</b><small>@'+esc(p.handle)+'</small></span><span class="chat-actions"><span>پیام</span></span></button>').join(''):'');
  if(currentChatMode==='group'&&currentChatId){
   const space=chatSpaces.find(g=>g.id===currentChatId);
   if(!space){currentChatId=null;currentChatMode='direct'}
