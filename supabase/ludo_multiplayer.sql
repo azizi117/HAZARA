@@ -65,6 +65,7 @@ begin
  select coalesce(max(seat),0)+1 into next_seat from public.ludo_players where room_id=inv.room_id;
  if rm.status<>'waiting' or next_seat>rm.capacity then raise exception 'اتاق پر شده است'; end if;
  insert into public.ludo_players(room_id,user_id,seat) values(inv.room_id,auth.uid(),next_seat);
+ update public.ludo_rooms set game_state=jsonb_set(coalesce(game_state,'{}'::jsonb),'{positions}',coalesce(game_state->'positions','{}'::jsonb)||jsonb_build_object(auth.uid()::text,'[-1,-1,-1,-1]'::jsonb),true) where id=inv.room_id;
  update public.ludo_invites set status='accepted' where id=p_invite;
  if next_seat=rm.capacity then update public.ludo_rooms set status='playing' where id=inv.room_id; end if;
  return inv.room_id;
@@ -102,7 +103,7 @@ begin
  if not exists(select 1 from public.ludo_players where room_id=p_room and user_id=(p_state->>'turn_user')::uuid) then
    raise exception 'بازیکن نوبت معتبر نیست';
  end if;
- update public.ludo_rooms set game_state=p_state,status='playing' where id=p_room;
+ update public.ludo_rooms set game_state=p_state,status=case when (select count(*) from public.ludo_players where room_id=p_room)>=capacity then 'playing' else status end where id=p_room;
 end; $$;
 revoke all on function public.ludo_set_state(uuid,jsonb) from public;
 grant execute on function public.ludo_set_state(uuid,jsonb) to authenticated;
