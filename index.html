@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090b10">
 <meta name="description" content="هزاره‌جات؛ شبکه اجتماعی مردم و فرهنگ بامیان">
 <title>هزاره‌جات | HAZARA JAT</title>
-<link rel="stylesheet" href="./styles.css?v=exchange-pro-1">
+<link rel="stylesheet" href="./styles.css?v=wallet-panel-1">
 
 </head>
 <body>
@@ -82,18 +82,15 @@
    </section>
   </div>
  </div>
- <div class="market-intro panel"><b>بازار مردم هزاره‌جات</b><p class="muted">آگهی بگذار، کالا و خدمات را پیدا کن و مستقیم با فروشنده گفتگو کن.</p></div>
- <div class="panel market-create">
-  <h3>＋ ثبت آگهی تازه</h3>
-  <input id="marketTitle" class="field" maxlength="90" placeholder="نام کالا یا خدمت">
-  <div class="grid2"><select id="marketCategory" class="field"><option value="عمومی">عمومی</option><option value="موبایل و لوازم">موبایل و لوازم</option><option value="خانه و زندگی">خانه و زندگی</option><option value="موتر و وسایل نقلیه">موتر و وسایل نقلیه</option><option value="پوشاک">پوشاک</option><option value="کار و خدمات">کار و خدمات</option><option value="ملک و املاک">ملک و املاک</option><option value="هنر و صنایع دستی">هنر و صنایع دستی</option><option value="کتاب و آموزش">کتاب و آموزش</option></select><select id="marketCondition" class="field"><option value="نو">نو</option><option value="در حد نو">در حد نو</option><option value="دست دوم">دست دوم</option><option value="خدمات">خدمات</option></select></div>
-  <div class="grid2"><input id="marketPrice" class="field" type="number" min="0" step="any" placeholder="قیمت"><select id="marketCurrency" class="field"><option value="EUR">یورو EUR</option><option value="USD">دالر USD</option><option value="IRR" selected>ریال ایران IRR</option></select></div>
-  <input id="marketCity" class="field" maxlength="80" placeholder="شهر یا منطقه">
-  <input id="marketContact" class="field" maxlength="100" placeholder="راه تماس دلخواه (اختیاری)">
-  <textarea id="marketDescription" class="field" rows="3" maxlength="1500" placeholder="توضیحات کالا یا خدمت"></textarea>
-  <label class="btn secondary" for="marketImage">انتخاب عکس آگهی</label><input id="marketImage" type="file" accept="image/jpeg,image/png,image/webp" hidden><small id="marketImageName" class="muted"></small>
-  <button id="marketPublish" class="btn" style="width:100%;margin-top:12px">انتشار آگهی</button>
-  <small class="muted">برای ثبت آگهی باید وارد حساب شوی. معامله و پرداخت را مستقیم و با احتیاط انجام بده.</small>
+ <div class="market-intro panel"><b>بازار مردم هزاره‌جات</b><p class="muted">آگهی‌ها را جست‌وجو کن و کالا و خدمات را پیدا کن.</p></div>
+ <div class="panel usdt-wallet-panel">
+  <div class="usdt-wallet-heading"><span class="fx-kicker">USDT PAYMENT</span><h3>کیف پول‌های تتر (USDT)</h3><p class="muted">آدرس‌های دریافت تتر در این بخش نمایش داده می‌شوند.</p></div>
+  <div class="usdt-wallet-list">
+   <div class="usdt-wallet-card"><b>شبکه TRC20</b><span>آدرس کیف پول پس از ارسال اضافه می‌شود</span></div>
+   <div class="usdt-wallet-card"><b>شبکه ERC20</b><span>آدرس کیف پول پس از ارسال اضافه می‌شود</span></div>
+   <div class="usdt-wallet-card"><b>شبکه BEP20</b><span>آدرس کیف پول پس از ارسال اضافه می‌شود</span></div>
+  </div>
+  <small class="muted">قبل از انتقال تتر، شبکه انتخابی را با آدرس مقصد دقیقاً یکسان بررسی کن.</small>
  </div>
  <div class="section-title"><h3>آگهی‌ها</h3></div>
  <div class="market-filters"><input id="marketSearch" class="field" placeholder="جست‌وجوی کالا، خدمت یا شهر"><select id="marketFilter" class="field"><option value="">همه دسته‌ها</option><option>عمومی</option><option>موبایل و لوازم</option><option>خانه و زندگی</option><option>موتر و وسایل نقلیه</option><option>پوشاک</option><option>کار و خدمات</option><option>ملک و املاک</option><option>هنر و صنایع دستی</option><option>کتاب و آموزش</option></select></div>
